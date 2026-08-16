@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnify | منصة أولى ثانوي الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --p:#7C3AED;--p2:#5B21B6;--pl:rgba(124,58,237,0.15);
+  --a:#F59E0B;--a2:#10B981;--a3:#EF4444;--a4:#3B82F6;
+  --bg:#0D0A1A;--s1:#160F2E;--s2:#1E1640;--s3:#2A1F54;
+  --txt:#F5F0FF;--muted:#8B7BAE;--border:rgba(124,58,237,0.2);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(124,58,237,0.1) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.on{display:flex;}
+
+/* LANDING */
+#s-land{flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;gap:2.5rem;}
+.brand-logo{width:90px;height:90px;background:linear-gradient(135deg,var(--p),var(--a));border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 0 50px rgba(124,58,237,0.5);margin:0 auto;}
+.brand h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:900;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.brand p{color:var(--muted);font-size:1rem;}
+.role-cards{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.role-card{background:var(--s1);border:1.5px solid var(--border);border-radius:20px;padding:1.75rem 1.5rem;cursor:pointer;transition:all 0.3s;width:185px;display:flex;flex-direction:column;align-items:center;gap:0.75rem;}
+.role-card:hover{transform:translateY(-6px);border-color:var(--p);box-shadow:0 16px 40px rgba(124,58,237,0.25);}
+.role-icon{font-size:2.5rem;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;}
+.role-icon.s{background:rgba(124,58,237,0.15);}
+.role-icon.t{background:rgba(16,185,129,0.15);}
+.role-icon.p{background:rgba(245,158,11,0.15);}
+.role-card h3{font-size:1rem;font-weight:700;}
+.role-card p{font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.5;}
+
+/* AUTH */
+#s-auth{flex-direction:column;align-items:center;justify-content:center;padding:2rem;}
+.auth-box{background:var(--s1);border:1px solid var(--border);border-radius:24px;padding:2.25rem;width:100%;max-width:420px;}
+.auth-tabs{display:flex;background:var(--s2);border-radius:10px;padding:3px;margin-bottom:1.5rem;}
+.at{flex:1;padding:7px;border:none;background:none;color:var(--muted);font-family:'Cairo',sans-serif;font-size:0.88rem;cursor:pointer;border-radius:8px;transition:all 0.2s;}
+.at.on{background:var(--p);color:white;font-weight:700;}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:0.82rem;color:var(--muted);margin-bottom:5px;font-weight:600;}
+.field input,.field select{width:100%;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);font-family:'Cairo',sans-serif;font-size:0.9rem;padding:0.7rem 0.9rem;border-radius:11px;transition:border-color 0.2s;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--p);}
+.field select option{background:var(--s2);}
+.btn{padding:0.8rem 1.25rem;border:none;border-radius:11px;font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn.full{width:100%;}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--p2));color:white;box-shadow:0 4px 18px rgba(124,58,237,0.35);}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,0.45);}
+.btn-s{background:var(--s2);color:var(--txt);border:1px solid var(--border);}
+.btn-s:hover{background:var(--s3);}
+.btn-sm{padding:5px 13px;font-size:0.8rem;border-radius:8px;}
+.btn-g{background:rgba(16,185,129,0.15);color:var(--a2);border:1px solid rgba(16,185,129,0.3);}
+.btn-g:hover{background:rgba(16,185,129,0.25);}
+.btn-d{background:rgba(239,68,68,0.15);color:var(--a3);border:1px solid rgba(239,68,68,0.3);}
+.btn-d:hover{background:rgba(239,68,68,0.25);}
+.back-link{background:none;border:none;color:var(--muted);font-family:'Cairo',sans-serif;font-size:0.82rem;cursor:pointer;margin-top:0.75rem;display:block;text-align:center;width:100%;}
+
+/* APP LAYOUT */
+#s-app{flex-direction:row;}
+.sidebar{width:240px;min-height:100vh;background:var(--s1);border-left:1px solid var(--border);display:flex;flex-direction:column;padding:1.25rem 0.75rem;gap:0.35rem;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;transition:transform 0.3s ease;z-index:90;}
+.sbl{display:flex;align-items:center;gap:8px;padding:0.5rem 0.5rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem;}
+.sbl .li{width:34px;height:34px;background:linear-gradient(135deg,var(--p),var(--a));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.sbl span{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.1rem;background:linear-gradient(135deg,white,var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-sec{font-size:0.68rem;color:var(--muted);padding:0.6rem 10px 0.2rem;letter-spacing:0.05em;text-transform:uppercase;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:11px;cursor:pointer;color:var(--muted);font-size:0.85rem;font-weight:600;transition:all 0.2s;border:none;background:none;font-family:'Cairo',sans-serif;width:100%;text-align:right;}
+.ni:hover{color:var(--txt);background:var(--s2);}
+.ni.on{color:var(--p);background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.2);}
+.ni .ic{font-size:1rem;width:20px;text-align:center;}
+.sb-foot{margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--border);}
+.uc{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--s2);border-radius:11px;cursor:pointer;}
+.uav{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--p),var(--a2));display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+.un{font-size:0.82rem;font-weight:700;}
+.ur{font-size:0.72rem;color:var(--muted);}
+
+.main-area{flex:1;overflow-y:auto;min-height:100vh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border);background:rgba(13,10,26,0.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:50;}
+.topbar h2{font-size:1.1rem;font-weight:700;}
+.tb-r{display:flex;align-items:center;gap:0.6rem;}
+.pts-pill{background:linear-gradient(135deg,var(--a),#d97706);color:#1a0a00;font-weight:700;font-size:0.82rem;padding:5px 13px;border-radius:18px;cursor:pointer;display:flex;align-items:center;gap:4px;}
+.lang-btn,.mob-menu-btn{background:var(--s2);border:1px solid var(--border);color:var(--txt);padding:5px 11px;border-radius:9px;font-family:'Cairo',sans-serif;font-size:0.78rem;cursor:pointer;transition:all 0.2s;}
+.lang-btn:hover,.mob-menu-btn:hover{background:var(--s3);}
+.mob-menu-btn{display:none;font-size:1.1rem;padding:4px 10px;}
+
+.content{padding:1.5rem;}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:0.85rem;}
+
+.sec-t{font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.85rem;display:flex;align-items:center;gap:7px;}
+.sec-t::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.stat-c{display:flex;align-items:center;gap:0.85rem;}
+.si{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.sv{font-size:1.5rem;font-weight:900;line-height:1;}
+.sl{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+
+.badge{display:inline-block;padding:2px 9px;border-radius:18px;font-size:0.72rem;font-weight:700;}
+.bp{background:rgba(124,58,237,0.15);color:#b692ff;}
+.bg{background:rgba(16,185,129,0.15);color:#34d399;}
+.ba{background:rgba(245,158,11,0.15);color:#fbbf24;}
+.br{background:rgba(239,68,68,0.15);color:#f87171;}
+.bb{background:rgba(59,130,246,0.15);color:#93c5fd;}
+
+.pb{height:5px;background:var(--s2);border-radius:3px;overflow:hidden;margin-top:5px;}
+.pf{height:100%;background:linear-gradient(90deg,var(--p),var(--a));border-radius:3px;transition:width 0.5s;}
+
+/* SUBJECTS & LESSONS */
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.85rem;margin-bottom:1.5rem;}
+.subj-card{background:var(--s1);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem 1rem;cursor:pointer;transition:all 0.25s;text-align:center;}
+.subj-card:hover{transform:translateY(-4px);border-color:var(--p);}
+.subj-card.on{border-color:var(--p);background:var(--pl);}
+.subj-card .si2{font-size:2rem;margin-bottom:0.5rem;}
+.subj-card h4{font-size:0.85rem;font-weight:700;}
+.subj-card p{font-size:0.72rem;color:var(--muted);}
+
+.lesson-row{display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;background:var(--s2);border-radius:11px;margin-bottom:0.6rem;cursor:pointer;transition:all 0.2s;border:1px solid transparent;}
+.lesson-row:hover{border-color:var(--p);background:var(--s3);}
+.lnum{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:0.85rem;}
+.li2{flex:1;}
+.lt{font-weight:700;font-size:0.9rem;}
+.lm{font-size:0.74rem;color:var(--muted);margin-top:2px;}
+
+/* LESSON DETAIL TABS */
+.lesson-tabs{display:flex;gap:0.35rem;margin-bottom:1.25rem;border-bottom:1px solid var(--border);padding-bottom:0;overflow-x:auto;}
+.lt-btn{padding:9px 18px;border:none;background:none;color:var(--muted);font-family:'Cairo',sans-serif;font-size:0.85rem;cursor:pointer;transition:all 0.2s;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;}
+.lt-btn:hover{color:var(--txt);}
+.lt-btn.on{color:var(--p);border-bottom-color:var(--p);font-weight:700;}
+
+/* READING SECTION DESIGN */
+.read-area{background:var(--s2);border:1px solid var(--border);border-radius:13px;padding:1.5rem;line-height:2;font-size:0.93rem;max-height:500px;overflow-y:auto;}
+.read-area h2{color:var(--a);margin-bottom:0.85rem;font-size:1.2rem;}
+.read-area h3{color:var(--p);margin:1.2rem 0 0.5rem;font-size:1.05rem;border-bottom:1px dashed var(--border);padding-bottom:4px;}
+.read-area p{color:var(--txt);margin-bottom:0.75rem;opacity:0.95;}
+.read-area strong{color:var(--a);font-weight:700;}
+.read-area ul{margin-right:1.5rem;margin-bottom:1rem;color:var(--txt);}
+.read-area li{margin-bottom:0.4rem;}
+.terms-box{background:var(--s1);border:1px solid rgba(124,58,237,0.3);border-radius:10px;padding:1rem;margin:1rem 0;}
+.terms-box h4{color:var(--a2);font-size:0.95rem;margin-bottom:0.5rem;}
+.summary-box{background:rgba(245,158,11,0.08);border-right:4px solid var(--a);padding:1rem;border-radius:8px;margin-top:1.2rem;}
+
+/* ADVANCED AUDIO PLAYER */
+.ap{background:var(--s2);border:1px solid var(--border);border-radius:13px;padding:1.25rem;}
+.ap-top{display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;}
+.ap-play{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--p2));border:none;color:white;font-size:1.1rem;cursor:pointer;flex-shrink:0;transition:transform 0.2s;}
+.ap-play:hover{transform:scale(1.05);}
+.ap-info{flex:1;}
+.ap-title{font-weight:700;font-size:0.9rem;}
+.ap-sub{font-size:0.75rem;color:var(--muted);}
+.ap-bar{height:6px;background:var(--s3);border-radius:3px;cursor:pointer;margin:0.7rem 0;position:relative;}
+.ap-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--a));border-radius:3px;width:0%;transition:width 0.2s;}
+.ap-time{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);font-family:monospace;}
+.ap-controls-row{display:flex;justify-content:space-between;align-items:center;margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;}
+.speed-sel,.voice-sel,.vol-sel{display:flex;gap:0.3rem;align-items:center;}
+.ctl-btn{background:var(--s3);border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:6px;font-size:0.75rem;cursor:pointer;font-family:'Cairo',sans-serif;}
+.ctl-btn.on{background:var(--p);color:white;border-color:var(--p);}
+
+/* SLIDES */
+.slide-c{background:var(--s2);border:1px solid var(--border);border-radius:13px;padding:1.5rem;min-height:260px;}
+.slide-icon{font-size:3rem;text-align:center;margin-bottom:0.75rem;}
+.slide-c h2{color:var(--a);text-align:center;margin-bottom:0.6rem;font-size:1.1rem;}
+.slide-c p{color:var(--muted);text-align:center;line-height:1.8;font-size:0.9rem;}
+.slide-pts-list{margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border);}
+.spt{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:0.85rem;}
+.spt::before{content:'✦';color:var(--p);font-size:0.7rem;}
+.slide-nav{display:flex;align-items:center;justify-content:space-between;margin-top:0.85rem;}
+.slide-dots{display:flex;gap:5px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--s3);border:1px solid var(--border);cursor:pointer;transition:background 0.2s;}
+.dot.on{background:var(--p);}
+
+/* QUIZ */
+.qopt{width:100%;background:var(--s2);border:1.5px solid var(--border);border-radius:11px;padding:0.8rem 1rem;color:var(--txt);font-family:'Cairo',sans-serif;font-size:0.88rem;text-align:right;cursor:pointer;transition:all 0.2s;margin-bottom:0.5rem;display:block;}
+.qopt:hover{border-color:var(--p);background:var(--s3);}
+.qopt.correct{border-color:var(--a2);background:rgba(16,185,129,0.1);color:var(--a2);}
+.qopt.wrong{border-color:var(--a3);background:rgba(239,68,68,0.1);color:var(--a3);}
+.qopt.disabled{pointer-events:none;}
+.qpb{height:5px;background:var(--s2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem;}
+.qpf{height:100%;background:linear-gradient(90deg,var(--p),var(--a));border-radius:3px;transition:width 0.4s;}
+.explain-box{background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:0.85rem 1rem;font-size:0.85rem;color:var(--muted);margin-top:0.75rem;line-height:1.7;display:none;}
+.explain-box.on{display:block;animation:fi 0.3s;}
+
+/* NOTES & RECORDINGS */
+.notes-g{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.note-ta{width:100%;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);font-family:'Cairo',sans-serif;font-size:0.88rem;padding:0.85rem;border-radius:11px;resize:vertical;min-height:140px;line-height:1.8;}
+.note-ta:focus{outline:none;border-color:var(--p);}
+.saved-note{background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:0.75rem 0.9rem;margin-bottom:0.5rem;display:flex;gap:0.75rem;align-items:flex-start;}
+.sn-txt{flex:1;font-size:0.85rem;line-height:1.7;}
+.sn-del{background:none;border:none;color:var(--a3);cursor:pointer;font-size:0.9rem;flex-shrink:0;}
+.sn-time{font-size:0.7rem;color:var(--muted);margin-bottom:3px;}
+.rec-btn{width:100%;background:none;border:1.5px solid var(--a3);color:var(--a3);padding:0.7rem;border-radius:11px;font-family:'Cairo',sans-serif;font-size:0.88rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.rec-btn:hover{background:rgba(239,68,68,0.08);}
+.rec-btn.recording{border-color:var(--a3);background:rgba(239,68,68,0.1);animation:pulse-r 1.5s infinite;}
+@keyframes pulse-r{0%,100%{opacity:1;}50%{opacity:0.6;}}
+.vn-item{background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:0.75rem;display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;}
+.vn-play-btn{width:34px;height:34px;border-radius:8px;background:var(--p);border:none;color:white;cursor:pointer;font-size:0.85rem;flex-shrink:0;transition:all 0.2s;}
+.vn-info{flex:1;}
+.vn-title{font-size:0.82rem;font-weight:700;}
+.vn-dur{font-size:0.7rem;color:var(--muted);}
+.vn-del{background:none;border:none;color:var(--a3);cursor:pointer;font-size:0.85rem;}
+
+/* CHAT & MESSAGING */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 180px);background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:0.85rem;padding:1rem;}
+.msg{max-width:85%;padding:0.8rem 1rem;border-radius:14px;font-size:0.88rem;line-height:1.7;animation:fi 0.2s;}
+.msg-bot{background:var(--s2);border:1px solid var(--border);border-radius:14px 14px 14px 3px;align-self:flex-start;}
+.msg-me{background:linear-gradient(135deg,var(--p),var(--p2));color:white;border-radius:14px 14px 3px 14px;align-self:flex-end;}
+.bot-lbl{font-size:0.7rem;color:var(--p);font-weight:700;margin-bottom:3px;}
+.chat-in{display:flex;gap:0.6rem;padding:0.85rem;border-top:1px solid var(--border);background:var(--s1);}
+.chat-ta{flex:1;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);font-family:'Cairo',sans-serif;font-size:0.88rem;padding:0.7rem 0.9rem;border-radius:11px;resize:none;min-height:46px;max-height:110px;}
+.chat-ta:focus{outline:none;border-color:var(--p);}
+.chat-send{background:linear-gradient(135deg,var(--p),var(--p2));border:none;color:white;width:46px;height:46px;border-radius:11px;cursor:pointer;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s;}
+.chat-send:hover{transform:scale(1.05);}
+.qq{background:var(--s2);border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:18px;font-size:0.76rem;cursor:pointer;transition:all 0.2s;font-family:'Cairo',sans-serif;}
+.qq:hover{color:var(--p);border-color:var(--p);}
+.typing-dots{display:flex;gap:4px;padding:0.4rem 0.6rem;}
+.td{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite;}
+.td:nth-child(2){animation-delay:0.2s;}
+.td:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* EXAMS & CARDS */
+.exam-cat{background:var(--s2);border:1.5px solid var(--border);border-radius:13px;padding:1.1rem;margin-bottom:0.75rem;cursor:pointer;transition:all 0.2s;}
+.exam-cat:hover{border-color:var(--p);}
+.exam-cat.on{border-color:var(--p);background:var(--pl);}
+.stu-row{display:flex;align-items:center;gap:0.85rem;padding:0.8rem 0.9rem;background:var(--s2);border-radius:11px;margin-bottom:0.5rem;border:1px solid var(--border);}
+.sav{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--p),var(--a2));display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0;}
+.sn2{font-weight:700;font-size:0.88rem;}
+.sp{font-size:0.78rem;color:var(--a);font-weight:700;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-bg.on{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:1.75rem;max-width:550px;width:100%;animation:fi 0.3s;max-height:90vh;overflow-y:auto;}
+.modal h3{font-size:1.1rem;font-weight:700;margin-bottom:0.85rem;}
+.mc{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;float:left;}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1rem;}
+.cal-day-hdr{text-align:center;font-size:0.72rem;color:var(--muted);padding:6px 0;font-weight:700;}
+.cal-day{min-height:64px;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:4px;cursor:pointer;transition:all 0.2s;position:relative;}
+.cal-day:hover{border-color:var(--p);background:var(--s3);}
+.cal-day.today{border-color:var(--p);background:rgba(124,58,237,0.12);}
+.cal-day.has-lesson{border-color:var(--a2);}
+.cal-day.other-month{opacity:0.35;}
+.cal-day-num{font-size:0.72rem;font-weight:700;margin-bottom:2px;color:var(--txt);}
+.cal-day.today .cal-day-num{color:var(--p);}
+.cal-lesson-dot{font-size:0.62rem;background:var(--p);color:white;border-radius:4px;padding:1px 4px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+.cal-lesson-dot.done{background:var(--a2);}
+.cal-lesson-dot.missed{background:var(--a3);}
+.cal-lesson-dot.protected{background:var(--a);color:#1a0a00;}
+.sch-form{background:var(--s2);border:1px solid var(--border);border-radius:13px;padding:1.1rem;margin-bottom:1rem;}
+.sch-item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem;background:var(--s2);border:1px solid var(--border);border-radius:11px;margin-bottom:0.5rem;}
+.sch-del{background:none;border:none;color:var(--a3);cursor:pointer;font-size:1rem;flex-shrink:0;}
+.sch-done-btn{background:none;border:none;color:var(--a2);cursor:pointer;font-size:1rem;flex-shrink:0;}
+.sch-shield{background:rgba(245,158,11,0.15);color:var(--a);border-radius:6px;padding:2px 7px;font-size:0.7rem;font-weight:700;}
+
+/* TOAST */
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(70px);background:var(--s1);border:1px solid var(--p);color:var(--txt);padding:0.8rem 1.25rem;border-radius:13px;font-size:0.88rem;z-index:500;transition:transform 0.35s;text-align:center;white-space:nowrap;max-width:90vw;}
+#toast.on{transform:translateX(-50%) translateY(0);}
+
+.sep{height:1px;background:var(--border);margin:1.25rem 0;}
+.fr{display:flex;align-items:center;gap:0.6rem;}
+.mt1{margin-top:0.75rem;}.mt2{margin-top:1.25rem;}
+.fw7{font-weight:700;}
+.sm{font-size:0.78rem;}
+.c-muted{color:var(--muted);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .g4,.g3{grid-template-columns:1fr 1fr;}
+  .g2{grid-template-columns:1fr;}
+  .sidebar{position:fixed;top:0;bottom:0;right:0;width:260px;transform:translateX(100%);box-shadow:-5px 0 25px rgba(0,0,0,0.5);}
+  html[dir="ltr"] .sidebar{right:auto;left:0;transform:translateX(-100%);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .mob-menu-btn{display:inline-block;}
+  .notes-g{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .g4{grid-template-columns:1fr;}
+  .content{padding:1rem;}
+  .topbar{padding:0.75rem 1rem;}
+  .role-card{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="s-land" class="screen on">
+  <div class="brand">
+    <div class="brand-logo">🌟</div>
+    <h1>Learnify</h1>
+    <p>منصة أولى ثانوي الذكية — ادرس، تنافس، تفوّق!</p>
+  </div>
+  <div class="role-cards">
+    <div class="role-card" onclick="chooseRole('student')">
+      <div class="role-icon s">🎒</div>
+      <h3>طالب</h3>
+      <p>ادرس واجمع النقاط وتفوق!</p>
+    </div>
+    <div class="role-card" onclick="chooseRole('teacher')">
+      <div class="role-icon t">👨‍🏫</div>
+      <h3>معلم</h3>
+      <p>أنشئ الامتحانات وتابع الطلاب</p>
+    </div>
+    <div class="role-card" onclick="chooseRole('parent')">
+      <div class="role-icon p">👨‍👩‍👦</div>
+      <h3>ولي أمر</h3>
+      <p>تابع تقدم ومستوى الأبناء</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="s-auth" class="screen">
+  <div class="auth-box">
+    <h2 id="auth-h" style="font-size:1.4rem;font-weight:700;margin-bottom:4px;"></h2>
+    <p id="auth-sub" style="color:var(--muted);font-size:0.85rem;margin-bottom:1.25rem;"></p>
+    <div class="auth-tabs"><button class="at on" onclick="aMode('login')">دخول</button><button class="at" onclick="aMode('reg')">حساب جديد</button></div>
+    <div id="auth-form">
+      <div class="field" id="f-name" style="display:none"><label>الاسم</label><input type="text" id="i-name" placeholder="اكتب اسمك"></div>
+      <div class="field" id="f-school" style="display:none"><label>نوع المدرسة</label><select id="i-school"><option value="arabic">مدرسة عربي</option><option value="english">مدرسة لغات (English)</option></select></div>
+      <div class="field" id="f-lang2" style="display:none"><label>اللغة الثانية</label><select id="i-lang2"><option value="german">🇩🇪 ألماني</option><option value="french">🇫🇷 فرنساوي</option><option value="italian">🇮🇹 إيطالي</option><option value="spanish">🇪🇸 إسباني</option></select></div>
+      <div class="field"><label>البريد الإلكتروني</label><input type="email" id="i-email" placeholder="example@email.com"></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" id="i-pass" placeholder="••••••••"></div>
+      <div class="field" style="display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="i-remember" style="width:auto;accent-color:var(--p);" checked>
+        <label for="i-remember" style="margin:0;cursor:pointer;">تذكرني على هذا الجهاز (Remember Me)</label>
+      </div>
+      <button class="btn btn-p full mt1" onclick="doAuth()">دخول ←</button>
+    </div>
+    <button class="back-link" onclick="goScreen('s-land')">← رجوع</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="s-app" class="screen">
+  <nav class="sidebar" id="sidebar">
+    <div class="sbl"><div class="li">🌟</div><span>Learnify</span></div>
+    <div id="nav-s" style="display:none">
+      <div class="nav-sec">التعلم</div>
+      <button class="ni on" onclick="gt('dashboard')"><span class="ic">🏠</span>الرئيسية</button>
+      <button class="ni" onclick="gt('subjects')"><span class="ic">📚</span>الدروس</button>
+      <button class="ni" onclick="gt('s-exams')"><span class="ic">📝</span>امتحانات المعلم</button>
+      <button class="ni" onclick="gt('exam')"><span class="ic">📋</span>الامتحان الشامل</button>
+      <button class="ni" onclick="gt('ai')"><span class="ic">🤖</span>المساعد AI</button>
+      <div class="nav-sec">أنا والتواصل</div>
+      <button class="ni" onclick="gt('messages')"><span class="ic">💬</span>الرسائل والمعلم</button>
+      <button class="ni" onclick="gt('notes')"><span class="ic">📝</span>ملاحظاتي</button>
+      <button class="ni" onclick="gt('calendar')"><span class="ic">📅</span>جدول دروسي</button>
+      <button class="ni" onclick="gt('achievements')"><span class="ic">🏆</span>إنجازاتي</button>
+      <button class="ni" onclick="gt('qr')"><span class="ic">📱</span>QR Code</button>
+    </div>
+    <div id="nav-t" style="display:none">
+      <div class="nav-sec">لوحة التحكم</div>
+      <button class="ni on" onclick="gt('t-dash')"><span class="ic">🏠</span>لوحة المعلم</button>
+      <button class="ni" onclick="gt('t-exams')"><span class="ic">📝</span>إدارة الامتحانات</button>
+      <button class="ni" onclick="gt('t-stu')"><span class="ic">👥</span>طلابي</button>
+      <button class="ni" onclick="gt('messages')"><span class="ic">💬</span>الرسائل</button>
+    </div>
+    <div id="nav-p" style="display:none">
+      <div class="nav-sec">المتابعة</div>
+      <button class="ni on" onclick="gt('p-dash')"><span class="ic">🏠</span>متابعة الأبناء</button>
+      <button class="ni" onclick="gt('p-prog')"><span class="ic">📊</span>التقدم</button>
+    </div>
+    <div class="sb-foot">
+      <div class="uc" onclick="logout()">
+        <div class="uav" id="u-av">؟</div>
+        <div><div class="un" id="u-name">—</div><div class="ur" id="u-role">—</div></div>
+        <span style="color:var(--muted);font-size:0.75rem;margin-right:auto;">خروج</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-area">
+    <div class="topbar">
+      <div class="fr">
+        <button class="mob-menu-btn" onclick="toggleSidebar()">☰</button>
+        <h2 id="page-t">الرئيسية</h2>
+      </div>
+      <div class="tb-r">
+        <button class="lang-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+        <div class="pts-pill" onclick="openModal('pts-modal')">⭐ <span id="pts-top">0</span></div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="pts-modal">
+  <div class="modal">
+    <button class="mc" onclick="closeModal('pts-modal')">✕</button>
+    <h3>⭐ نقاطي</h3>
+    <div style="font-size:3rem;font-weight:900;color:var(--a);text-align:center;margin:0.75rem 0;" id="pts-big">0</div>
+    <div id="pts-bd"></div>
+    <button class="btn btn-s full mt2" onclick="closeModal('pts-modal')">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="add-pts-modal">
+  <div class="modal">
+    <button class="mc" onclick="closeModal('add-pts-modal')">✕</button>
+    <h3>➕ إضافة نقاط</h3>
+    <p class="sm c-muted" id="apm-name" style="margin-bottom:0.85rem;"></p>
+    <div class="field"><label>النقاط</label><input type="number" id="apm-val" value="10" min="1"></div>
+    <div class="field"><label>السبب</label><select id="apm-reason"><option>اجتاز الكويز 🎉</option><option>مشاركة ممتازة 🙋</option><option>واجب متميز ⭐</option><option>مكافأة 🏆</option></select></div>
+    <button class="btn btn-p full" onclick="confirmPts()">✅ إضافة</button>
+  </div>
+</div>
+
+<!-- CREATE EXAM MODAL -->
+<div class="modal-bg" id="create-exam-modal">
+  <div class="modal">
+    <button class="mc" onclick="closeModal('create-exam-modal')">✕</button>
+    <h3>📝 إنشاء امتحان جديد</h3>
+    <div class="field"><label>اسم الامتحان</label><input type="text" id="ce-title" placeholder="مثال: اختبار الشهر - علوم متكاملة"></div>
+    <div class="field"><label>المادة</label>
+      <select id="ce-subj">
+        <option value="hist">التاريخ</option>
+        <option value="sci">العلوم المتكاملة</option>
+        <option value="math">الرياضيات</option>
+        <option value="ara">اللغة العربية</option>
+        <option value="eng">English</option>
+        <option value="phil">فلسفة ومنطق</option>
+      </select>
+    </div>
+    <div class="g2">
+      <div class="field"><label>تاريخ ووقت البداية</label><input type="datetime-local" id="ce-start"></div>
+      <div class="field"><label>تاريخ ووقت النهاية</label><input type="datetime-local" id="ce-end"></div>
+    </div>
+    <div class="field"><label>مدة الامتحان (بالدقائق)</label><input type="number" id="ce-dur" value="30"></div>
+    
+    <div class="sep"></div>
+    <div class="fr" style="justify-content:space-between;margin-bottom:0.5rem;">
+      <span class="fw7 sm">الأسئلة</span>
+      <button class="btn btn-s btn-sm" onclick="addQuestionField()">+ إضافة سؤال</button>
+    </div>
+    <div id="ce-questions" style="max-height:220px;overflow-y:auto;"></div>
+    
+    <button class="btn btn-p full mt2" onclick="saveCreatedExam()">💾 نشر الامتحان</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ====================================================
+// STATE & PERSISTENCE (LocalStorage)
+// ====================================================
+const STORAGE_KEY = 'learnify_v5_data';
+
+const DEFAULT_STATE = {
+  role: '',
+  lang: 'ar',
+  pts: 0,
+  name: '',
+  email: '',
+  school: 'arabic',
+  lang2: 'german',
+  ptsBreak: {read:0, audio:0, slides:0, quiz:0, bonus:0, exam:0},
+  readDone: {},
+  audioDone: {},
+  slidesDone: {},
+  bestScores: {},
+  bestExam: {},
+  notes: [],
+  voiceNotes: [],
+  schedule: {},
+  calViewDate: null,
+  currentSubj: null,
+  currentLesson: null,
+  quizState: null,
+  examState: null,
+  chatHistory: [],
+  selectedStu: null,
+  teacherExams: [
+    {
+      id: 101,
+      title: 'امتحان العلوم المتكاملة الأول',
+      subject: 'sci',
+      startTime: new Date(Date.now() - 3600000).toISOString().slice(0,16),
+      endTime: new Date(Date.now() + 86400000).toISOString().slice(0,16),
+      duration: 30,
+      active: true,
+      submissions: [{student:'سارة أحمد',score:10,total:10}],
+      questions: [
+        {type:'mcq',q:'ما النسيج المسؤول عن نقل الماء والأملاح المعدنية من الجذر للأوراق؟',opts:['اللحاء (Phloem)','الخشب (Xylem)','البشرة','الكامبيوم'],ans:1,exp:'الخشب Xylem مسؤول عن نقل الماء والأملاح لأعلى.'},
+        {type:'tf',q:'التنفس الهوائي ينتج 36 جزيء ATP لكل جزيء جلوكوز.',opts:['صح (True)','خطأ (False)'],ans:0,exp:'نعم، التنفس الهوائي ينتج 36 ATP بينما اللاهوائي ينتج 2 ATP فقط.'}
+      ]
+    }
+  ],
+  studentExamScores: {},
+  messages: [
+    {id:1,sender:'teacher',name:'أ. محمد (معلم الرياضيات)',text:'مرحباً بالجميع! لا تنسوا مراجعة درس المصفوفات قبل موعد الامتحان.',time:'10:30 AM',ts:Date.now()-7200000},
+    {id:2,sender:'student',name:'سارة أحمد',text:'شكراً يا أستاذ، الشرح في المنصة كان واضحاً جداً!',time:'11:15 AM',ts:Date.now()-3600000}
+  ]
+};
+
+let APP = loadState();
+
+function loadState(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed = JSON.parse(saved);
+      return {...DEFAULT_STATE, ...parsed};
+    }
+  }catch(e){
+    console.error('Error reading localStorage', e);
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(APP));
+  }catch(e){
+    console.error('Error saving state', e);
+  }
+}
+
+// Check Remember Me on load
+window.addEventListener('DOMContentLoaded', () => {
+  const remember = localStorage.getItem('learnify_remember_me');
+  if(remember === 'true' && APP.name && APP.role){
+    initApp();
+  }
+});
+
+// ====================================================
+// CURRICULUM DATA WITH EMBEDDED REAL VIDEOS
+// ====================================================
+const SUBJECTS = [
+  {id:'hist', ar:'التاريخ', en:'History', icon:'🏺', color:'#EF4444'},
+  {id:'sci',  ar:'العلوم المتكاملة', en:'Integrated Science', icon:'🔬', color:'#10B981'},
+  {id:'math', ar:'الرياضيات', en:'Mathematics', icon:'📐', color:'#7C3AED'},
+  {id:'ara',  ar:'اللغة العربية', en:'Arabic', icon:'📖', color:'#F59E0B'},
+  {id:'eng',  ar:'English', en:'English', icon:'🌐', color:'#3B82F6'},
+  {id:'phil', ar:'فلسفة ومنطق', en:'Philosophy & Logic', icon:'💭', color:'#A78BFA'},
+  {id:'lang2',ar:'اللغة الثانية', en:'2nd Language', icon:'🗣️', color:'#06B6D4'},
+];
+
+const LANG2_NAMES = {german:'🇩🇪 ألماني',french:'🇫🇷 فرنساوي',italian:'🇮🇹 إيطالي',spanish:'🇪🇸 إسباني'};
+
+const LESSONS = {
+  hist:[
+    {
+      id:'h1', ar:'حضارة بلاد العراق القديم (بلاد ما بين النهرين)', en:'Ancient Mesopotamia Civilization',
+      videoUrl: 'https://www.youtube.com/embed/rV3d8-h6V0M',
+      audioTeacherScript:`أهلاً بكم يا شباب في شرح درس حضارة بلاد العراق القديم.
+المقصود ببلاد العراق القديم أو ما يُعرف بـ Mesopotamia هي الأرض الخصبة الواقعة بين نهري دجلة والفرات.
+شهدت هذه الأرض قيام دويلات وإمبراطوريات عريقة تشابهت مع الحضارة المصرية القديمة في وفرة الأنهار والموقع الجغرافي المتميز.
+أول هذه الشعوب هم السومريون Sumerians عام 4000 قبل الميلاد، وأسسوا مدناً كبرى مثل سومر وأور ولجش، وهم أصحاب أعظم اختراع وهو الكتابة المسمارية Cuneiform التي سُجلت بأقلام خشبية على ألواح طينية رطبة.
+ثم جاءت الدولة الأكادية بتوحيد الملك سرجون الأول Sargon I عام 2350 قبل الميلاد واتخذ أكاد عاصمة له.
+تلتها الدولة البابلية القديمة مع المشرع الشهير الملك حمورابي Hammurabi الذي سن 282 مادة قانونية نُقشت على حجر صلب.
+ثم الدولة الآشورية العسكرية، وأخيراً الدولة البابلية الحديثة مع الملك نبوخذ نصر الثاني Nebuchadnezzar II الذي أقام حدائق بابل المعلقة وبرج بابل الشهير.
+نلخص أهم نقاط الدرس: تميز العراق بالزراعة المتقدمة، نظام حكم ديني وسياسي، معابد مدرجة تسمى الزاقورات Ziggurats، وتأثير حضاري دائم في القانون والتدوين.`,
+      content:`<h2>🏺 حضارة بلاد العراق القديم (Mesopotamia)</h2>
+<p>يُطلق اسم <strong>بلاد العراق القديم (بلاد ما بين النهرين - Mesopotamia)</strong> على الأراضي الخصبة الواقعة بين نهري دجلة والفرات. وقد تميزت بموقع جغرافي استراتيجي وبيئة زراعية خصبة ساعدت على ازدهار الحضارة الإنسانية منذ فجر التاريخ.</p>
+
+<h3>أولاً: التسلسل التاريخي لأهم دول بلاد العراق القديم</h3>
+<ul>
+<li><strong>الدويلات السومرية (Sumerians - 4000 ق.م):</strong> أول الشعوب التي سكنت المنطقة، أقاموا مدناً مزدهرة مثل سومر وأور ولجش، وكانت دويلات مستقلة تمتعت بالاستقرار قبل أن تدب بينها النزاعات.</li>
+<li><strong>الدولة الأكادية (Akkadian Empire - 2350 ق.م):</strong> هاجر الأكاديون من شبه الجزيرة العربية. ويُعد <strong>الملك سرجون الأول (Sargon I)</strong> موحد بلاد العراق في مملكة واحدة متخذًا مدينة أكاد عاصمة له.</li>
+<li><strong>الدولة البابلية القديمة (Old Babylonian Empire - 1880 ق.م):</strong> أشهر ملوكها <strong>الملك حمورابي (Hammurabi)</strong> الذي اشتهر بإصدار قوانين حمورابي (Code of Hammurabi) المكونة من 282 مادة قانونية نُقشت على حجر ديوريت صلب.</li>
+<li><strong>الدولة الآشورية (Assyrian Empire - 1100 ق.م):</strong> اشتهرت بالقوة العسكرية والجيش الصارم وبناء العاصمة نينوى ومن أشهر قادتها سرجون الثاني وسنحاريب.</li>
+<li><strong>الدولة البابلية الحديثة / الكلدانية (Neo-Babylonian Empire - 604 ق.م):</strong> برز فيها <strong>الملك نبوخذ نصر الثاني (Nebuchadnezzar II)</strong> الذي اشتهر بالقوة العسكرية والنشاط العمراني الفائق، فبنى <em>حدائق بابل المعلقة</em> وبرج بابل الشهير.</li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 أهم المصطلحات والمفاهيم (Important Terms):</h4>
+  <ul>
+    <li><strong>الكتابة المسمارية (Cuneiform):</strong> أقدم وسيلة تدوين ابتكرها السومريون، سُميت بذلك لأن حروفها تشبه شكل المسامير ودُونت على ألواح الطين الرطب بأقلام الخشب.</li>
+    <li><strong>الزاقورات (Ziggurats):</strong> معابد مدرجة كان لها دور ديني في عبادة الآلهة وتتويج الملوك وحفظ السجلات والتعليم.</li>
+    <li><strong>شريعة حمورابي (Code of Hammurabi):</strong> منظومة تشريعية تهدف إلى إقرار العدل ومحاربة الفساد وحماية الضعفاء.</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  قامت حضارة بلاد الرافدين على ركائز الزراعة وتطوير الكتابة المسمارية والتشريعات القانونية الصارمة. مر تاريخها بخمس مراحل كبرى من السومريين حتى سقوط بابل الثانية، وتركت إرثاً معمارياً وقانونياً هائلاً للإنسانية.
+</div>`,
+      slides:[
+        {icon:'🏺',title:['الدويلات السومرية','Sumerian States'],txt:['أول شعوب بلاد العراق القديم (4000 ق.م). أقاموا مدناً مزدهرة واخترعوا الكتابة المسمارية Cuneiform','First settlers of Mesopotamia. Established great cities and invented cuneiform'],pts:['أول الشعوب في بلاد الرافدين','مدن: سومر، أور، لجش','اختراع الكتابة المسمارية']},
+        {icon:'👑',title:['الملك حمورابي وقوانينه','King Hammurabi'],txt:['ملك بابل القديمة. أصدر 282 مادة قانونية نُقشت على حجر صلب لتنظيم المجتمع وحفظ الحقوق','Issued the famous 282-article legal code etched on stone'],pts:['282 مادة قانونية شاملة','نُقشت على مسلة حجرية صلبة','إرساء مبادئ العدالة']},
+        {icon:'🌿',title:['حدائق بابل المعلقة','Hanging Gardens'],txt:['أعجوبة من عجائب الدنيا السبع القديمة شيدها نبوخذ نصر الثاني رمزاً للتقدم الهندسي والمعماري','One of the Seven Wonders built by Nebuchadnezzar II'],pts:['إحدى عجائب الدنيا السبع','بناها نبوخذ نصر الثاني','قمة الإبداع العمراني الكلداني']},
+        {icon:'✍️',title:['الكتابة المسمارية','Cuneiform Writing'],txt:['نظام كتابة استخدم أقلاماً خشبية ذات رؤوس مثلثة كالمسامير للضغط على الطين اللين','Writing system using reed stylus on clay tablets'],pts:['اخترعها السومريون','سجلت الوثائق الرسمية والآداب','تعتبر نقطة تحول في التدوين الإنساني']},
+      ],
+      quiz:[
+        {q:'من أول الشعوب التي سكنت بلاد العراق القديم وابتكرت التدوين؟',opts:['الأكاديون','السومريون','الكلدانيون','الآشوريون'],ans:1,exp:'السومريون هم أول من سكن المنطقة عام 4000 ق.م واخترعوا الكتابة المسمارية.'},
+        {q:'ما هو عدد المواد القانونية في مسلة الملك حمورابي؟',opts:['100 مادة','180 مادة','282 مادة','365 مادة'],ans:2,exp:'أصدر الملك حمورابي 282 مادة قانونية تناولت مختلف شؤون المعاملات والجرائم والأسرة.'},
+        {q:'ما هو المصطلح التاريخي الذي أُطلق على المعابد المدرجة في العراق؟',opts:['الأهرامات','الزاقورات (Ziggurats)','المسلات','القلاع'],ans:1,exp:'الزاقورات هي المعابد المدرجة الشهيرة التي كانت مركزاً للعبادة وتتويج الملوك.'},
+        {q:'من هو الملك الذي شيّد حدائق بابل المعلقة؟',opts:['حمورابي','سرجون الأول','نبوخذ نصر الثاني','سنحاريب'],ans:2,exp:'نبوخذ نصر الثاني هو قائد الدولة البابلية الحديثة الذي بنى حدائق بابل المعلقة.'}
+      ]
+    },
+    {
+      id:'h2', ar:'حضارة فينيقيا — أول أمة بحرية في العالم', en:'Phoenician Maritime Civilization',
+      videoUrl: 'https://www.youtube.com/embed/n4Qf4U_7sR0',
+      audioTeacherScript:`مرحباً بكم يا أبطال. ننتقل إلى حضارة بلاد الشام وتحديداً حضارة فينيقيا Phoenicia.
+الفينيقيون هم أول من استقروا على الشريط الساحلي لبلاد الشام، ونظراً لضيق السهل الساحلي ووجود غابات الأرز اتجهوا للبحر فصاروا أول أمة بحرية في التاريخ The first maritime nation.
+أطلق عليهم الإغريق اسم فينكس Phoenix أي الشعب الأحمر أو الأرجواني، وذلك لاستخراجهم الصبغة الأرجوانية من القواقع البحرية واستخدامها في صباغة الأقمشة الفاخرة.
+أهم مدنهم: صيدا التي قادت المدن زمناً، وصور المحاطة بأسوار منيعة، وجبيل Byblos التي تعد أقدم المدن وأوثقها صلة بالحضارة المصرية القديمة، وأوغاريت Ugarit الفنية، ومستعمرة قرطاجة Carthage في تونس.
+أعظم إنجاز حضاري قدموه للعالم هو اختراع أول أبجدية صوتية مكونة من 22 حرفاً، والتي نقلها الإغريق والرومان وأصبحت أساس كل الأبجديات الحديثة.`,
+      content:`<h2>🚢 حضارة فينيقيا (Phoenician Civilization)</h2>
+<p>استقر الفينيقيون على الشريط الساحلي لبلاد الشام (لبنان وسوريا وفلسطين حالياً). ولأن الجبال والغابات كانت تحاصرهم شرقاً والبحر يمتد غرباً، تحولوا بمهارة فائقة إلى <strong>أول أمة بحرية في العالم</strong> وتصدروا الملاحة والتجارة في البحر المتوسط.</p>
+
+<h3>أولاً: التسمية وأصل اللفظ</h3>
+<p>أطلق الإغريق عليهم اسم <strong>فينكس (Phoenix)</strong> أي (الشعب الأحمر أو الأرجواني)، نسبة إلى الصبغة الحمراء الأرجوانية المستخرجة من المحار والقواقع البحرية، والتي اشتهروا بصناعتها وتصديرها للملوك والأمراء.</p>
+
+<h3>ثانياً: أشهر المدن والحواضر الفينيقية</h3>
+<ul>
+<li><strong>مدينة صيدا (Sidon):</strong> احتلت مركز الزعامة بين المدن الفينيقية القديمة وكانت ميناءً تجارياً ضخماً.</li>
+<li><strong>مدينة صور (Tyre):</strong> تولت الزعامة بعد صيدا، وأحيطت بسور ضخم وقوي منحها مناعة عسكرية أمام الغزاة.</li>
+<li><strong>مدينة جُبيل (Byblos):</strong> من أقدم المدن الفينيقية وأكثرها ارتباطاً بمصر القديمة؛ عُثر فيها على تماثيل مصرية وأحجار بأقدم أبجدية في الوطن العربي.</li>
+<li><strong>مدينة أوغاريت (Ugarit):</strong> نالت شهرة عظيمة في العمارة والفن وصدرت المنسوجات لجميع أنحاء العالم.</li>
+<li><strong>قرطاجة (Carthage):</strong> مستوطنة فينيقية كبرى أُسست بالقرب من تونس الحالية، وأصبحت قوة تجارية وعسكرية عظمى نافست روما.</li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 أهم المصطلحات والمفاهيم (Important Terms):</h4>
+  <ul>
+    <li><strong>الأبجدية الفينيقية (Phoenician Alphabet):</strong> أول أبجدية مبتكرة في التاريخ مكونة من 22 حرفاً سهلت العمليات التجارية والتسجيل.</li>
+    <li><strong>الصبغة الأرجوانية (Tyrian Purple):</strong> صبغة فاخرة نادرة مستخرجة من كائنات بحرية، رمزت إلى الملوكية والرفاهية.</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  ربط الفينيقيون بين الشرق والغرب عبر أساطيلهم البحرية، ونشروا الثقافة من خلال ابتكار الأبجدية التي اشتقت منها اللغات اللاتينية والإغريقية الحديثة.
+</div>`,
+      slides:[
+        {icon:'🚢',title:['أول أمة بحرية','The First Maritime Nation'],txt:['سيطر الفينيقيون على تجارة البحر المتوسط بفضل أساطيلهم الخشبية المصنوعة من شجر الأرز','Mastered seafaring and controlled Mediterranean trade routes'],pts:['تحويل الموقع الساحلي لقوة تجارية','بناء سفن متطورة من خشب الأرز','تأسيس محطات تجارية ومستعمرات']},
+        {icon:'🔤',title:['اختراع الأبجدية','The Alphabet'],txt:['22 حرفاً صوتياً حلت محل الكتابات المعقدة كالمسمارية والهيروغليفية','22 phonetic letters replacing complex pictographic writing'],pts:['أول أبجدية عملية في العالم','تسهيل التبادل التجاري والتوثيق','أساس الأبجديات الأوروبية الحديثة']},
+        {icon:'🏛️',title:['قرطاجة والمدن الكبرى','Carthage & Great Cities'],txt:['مدن صور وجبيل وصيدا، وقرطاجة في شمال إفريقيا التي أصبحت إمبراطورية تجارية كبرى','Global network of coastal trading cities and colonies'],pts:['جبيل: صلة وثيقة مع مصر القديمة','صور: الحصن المنيع','قرطاجة: منافسة الإمبراطورية الرومانية']},
+      ],
+      quiz:[
+        {q:'ما هو سبب تسمية الفينيقيين باسم "فينكس"؟',opts:['نسبة إلى لون سفنهم','نسبة إلى الصبغة الأرجوانية المستخرجة من قواقع البحر','نسبة إلى الرمال الحمراء في بلادهم','لقب أطلقه عليهم الفراعنة'],ans:1,exp:'فينكس تعني الشعب الأحمر أو الأرجواني المستخرج من القواقع البحرية.'},
+        {q:'كم عدد حروف الأبجدية الفينيقية التي أهداها الفينيقيون للبشرية؟',opts:['28 حرفاً','26 حرفاً','22 حرفاً','32 حرفاً'],ans:2,exp:'تكونت الأبجدية الفينيقية من 22 حرفاً وكانت أول نظام أبجدي صوتي متكامل.'},
+        {q:'أي المدن الفينيقية التالية كانت الأكثر تواصلاً وتأثراً بالحضارة المصرية القديمة؟',opts:['صيدا','صور','قرطاجة','جبيل (Byblos)'],ans:3,exp:'مدينة جبيل عثر فيها على آثار وبرديات وتماثيل مصرية تدل على العلاقات الوثيقة.'}
+      ]
+    }
+  ],
+  sci:[
+    {
+      id:'s1', ar:'النقل في الكائنات الحية — النقل في النبات', en:'Transport in Living Organisms — Plants',
+      videoUrl: 'https://www.youtube.com/embed/jtuX7H05tmQ',
+      audioTeacherScript:`مرحباً بكم يا علماء المستقبل في درس النقل في النبات.
+النباتات الراقية تحتاج إلى نقل الماء والأملاح المعدنية ونواتج البناء الضوئي عبر أنسجة وعائية متخصصة Vascular Tissues.
+النسيج الأول هو نسيج الخشب Xylem Tissue، وظيفته نقل الماء والأملاح من الجذور إلى الأوراق لأداء عملية البناء الضوئي Photosynthesis. يتكون الخشب من أوعية Vessels وقصيبات Tracheids، وجدرانها مدعمة بمادة اللجنين Lignin لمنع انهيار الوعاء تحت قوى الضغط السلبية.
+كيف يرتفع الماء إلى قمم الأشجار الشاهقة؟ عبر نظرية التماسك والتلاصق وقوى الشد الناشئة عن النتح Cohesion-Tension Theory:
+حيث ترتبط جزيئات الماء ببعضها بروابط هيدروجينية تسمى Cohesion، وتلتصق بجدران أوعية الخشب بقوى Adhesion، وعندما تفقد الأوراق بخار الماء عبر الثغور في عملية النتح Transpiration، يتولد ضغط شد يسحب عمود الماء لأعلى باستمرار.
+أما النسيج الثاني فهو اللحاء Phloem، ومهمته توزيع الغذاء المصنوع كالجلوكوز في جميع الاتجاهات عبر أنابيب غربالية Sieve Tubes وخلايا مرافقة Companion Cells غنية بالطاقة.`,
+      content:`<h2>🔬 النقل في النبات (Plant Transport System)</h2>
+<p>تحتاج النباتات الراقية إلى شبكة متطورة من الأوعية الناقلة (Vascular Bundles) لضمان وصول الماء والمغذيات إلى كل خلية للحفاظ على استقرار الوظائف الحيوية.</p>
+
+<h3>1. نسيج الخشب (Xylem Tissue)</h3>
+<p><strong>الوظيفة الأساسية:</strong> نقل الماء والأملاح المعدنية الممتصة من الجذور عبر الساق إلى الأوراق في اتجاه أحادي من أسفل إلى أعلى.</p>
+<p><strong>التركيب:</strong> يتكون من أوعية أسطوانية متصلة (Vessels) وقصيبات (Tracheids) مغطاة بمادة <strong>اللجنين (Lignin)</strong> غير المنفذة التي تمنح الأوعية صلابة تمنع انطباقها أو انهيارها.</p>
+
+<h3>نظرية التماسك والتلاصق وقوى الشد الناشئة عن النتح (Cohesion-Tension Theory)</h3>
+<p>تفسر هذه النظرية المعترف بها علمياً صعود الماء لمسافات تتجاوز 100 متر في الأشجار الشاهقة من خلال 3 قوى فيزيائية متكاملة:</p>
+<ul>
+  <li><strong>قوى التماسك (Cohesion Forces):</strong> قوى التجاذب بين جزيئات الماء وبعضها البعض بفعل الروابط الهيدروجينية، مما يكوّن عمود ماء متصل.</li>
+  <li><strong>قوى التلاصق (Adhesion Forces):</strong> قوى التجاذب بين جزيئات الماء والمادة السليلوزية والجدران اللجنينية لأوعية الخشب لمنع هبوط الماء بالجاذبية.</li>
+  <li><strong>قوى الشد الناشئة عن النتح (Transpiration Pull):</strong> عندما يتبخر الماء من ثغور الأوراق بعملية النتح (Transpiration)، يقل الجهد المائي في خلايا الورقة، مما يولد قوة سحب تشد عمود الماء للأعلى باستمرار.</li>
+</ul>
+
+<h3>2. نسيج اللحاء (Phloem Tissue)</h3>
+<p><strong>الوظيفة الأساسية:</strong> نقل العصارة الناضجة والمركبات الغذائية العضوية الناتجة عن البناء الضوئي (مثل السكروز والأحماض الأمينية) من الأوراق إلى باقي أجزاء النبات في جميع الاتجاهات.</p>
+<p><strong>التركيب:</strong> أنابيب غربالية (Sieve Tubes) تنعدم فيها الأنوية لتسهيل السريان، وخلايا مرافقة (Companion Cells) تحتوي على ميتوكوندريا لإنتاج جزيئات ATP اللازمة لعمليات النقل النشط.</p>
+
+<div class="terms-box">
+  <h4>📌 أهم المصطلحات والمفاهيم (Important Terms):</h4>
+  <ul>
+    <li><strong>النتح (Transpiration):</strong> عملية تبخر الماء من أسطح الأوراق عبر الثغور لتنظيم حرارة النبات وتوليد قوة الشد.</li>
+    <li><strong>اللجنين (Lignin):</strong> مادة بوليمرية معقدة توفر الدعم الميكانيكي وتمنع تسرب الماء عبر الجدران الجانبية.</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  يعتمد النبات على الخشب لنقل الماء لأعلى مدفوعاً بقوى الشد والنتح، بينما يعتمد على اللحاء لنقل السكريات في كافة الاتجاهات باستهلاك طاقة من الخلايا المرافقة.
+</div>`,
+      slides:[
+        {icon:'🌿',title:['نسيج الخشب','Xylem Tissue'],txt:['ينقل الماء والأملاح لأعلى فقط، وجدرانه مدعومة بمادة اللجنين Lignin المقاومة للضغط','Transports water and minerals upwards with lignin-reinforced walls'],pts:['اتجاه وحيد: من الجذر للقمة','تكوين من أوعية وقصيبات ميتة','اللجنين يمنع انطباق الأوعية']},
+        {icon:'💧',title:['نظرية التماسك والتلاصق','Cohesion-Tension Theory'],txt:['تكامل قوى التماسك بين جزيئات الماء والتلاصق مع الجدران والشد التبخري للنتح','Water molecules cohere, adhere to xylem walls, and are pulled by transpiration'],pts:['التماسك: روابط هيدروجينية بين جزيئات الماء','التلاصق: بين الماء والجدران اللجنينية','شد النتح: القوة المحركة الرئيسية']},
+        {icon:'🍃',title:['نسيج اللحاء','Phloem Tissue'],txt:['ينقل نواتج البناء الضوئي لجميع أجزاء النبات بواسطة الأنابيب الغربالية والخلايا المرافقة','Transports synthesized sugars in all directions via sieve tubes & companion cells'],pts:['نقل الغذاء في جميع الاتجاهات','الأنابيب الغربالية تنقل المواد العضوية','الخلايا المرافقة تمد اللحاء بطاقة ATP']},
+      ],
+      quiz:[
+        {q:'ما هو النسيج المسؤول عن نقل السكريات ونواتج البناء الضوئي في النبات؟',opts:['الخشب (Xylem)','اللحاء (Phloem)','القصيبات (Tracheids)','الجذور'],ans:1,exp:'اللحاء هو النسيج المختص بنقل الغذاء المصنوع في الأوراق إلى كافة أجزاء النبات.'},
+        {q:'ما القوة الفيزيائية التي تفسر تجاذب جزيئات الماء مع جدران أوعية الخشب؟',opts:['قوى التماسك (Cohesion)','قوى التلاصق (Adhesion)','الضغط الجذري','الانتشار البسيط'],ans:1,exp:'قوى التلاصق (Adhesion) هي قوى الانجذاب بين جزيئات الماء وجدران الأوعية الخشبية.'},
+        {q:'ما هي فائدة مادة اللجنين (Lignin) في جدران الخشب؟',opts:['تخزين السكريات','إنتاج الطاقة للخلية','منع انهيار الأوعية تحت قوى الشد المائي','جذب الحشرات للورقة'],ans:2,exp:'اللجنين يكسب الجدران صلابة استثنائية لمنع انهيار أو انطباق الأوعية أثناء الشد.'}
+      ]
+    },
+    {
+      id:'s2', ar:'الجهاز الدوري والنقل في جسم الإنسان', en:'Human Circulatory System',
+      videoUrl: 'https://www.youtube.com/embed/CjNKbL_-6-U',
+      audioTeacherScript:`مرحباً بكم. سنشرح اليوم الجهاز الدوري في جسم الإنسان Circulatory System.
+يتكون الجهاز الدوري من ثلاثة عناصر: القلب Heart، الأوعية الدموية Blood Vessels، والدم Blood.
+القلب عبارة عن مضخة عضلية مجوفة، تتكون من 4 حجرات: أذينان وبطينان.
+البطين الأيسر Left Ventricle هو الأسمك والأقوى لأنه يضخ الدم المؤكسج في الدورة الجهازية الكبرى Systemic Circulation عبر الشريان الأورطي Aorta إلى سائر أعضاء الجسم.
+بينما يضخ البطين الأيمن الدم غير المؤكسج في الدورة الرئوية الصغرى Pulmonary Circulation عبر الشريان الرئوي لتنقيته وإمداده بالأكسجين في الرئتين.
+الأوعية الدموية تنقسم إلى الشرايين Arteries ذات الجدران السميكة والمرنة التي تتحمل الضغط العالي، والأوردة Veins ذات الصمامات التي تمنع رجوع الدم بضغط منخفض، والشعيرات الدموية Capillaries حيث يحدث التبادل الغازي والغذائي.
+يقاس ضغط الدم الطبيعي برقمين: الضغط الانقباضي Systolic 120 ملم زئبق والانبساطي Diastolic 80 ملم زئبق.`,
+      content:`<h2>❤️ الجهاز الدوري والنقل في الإنسان</h2>
+<p>يمثل الجهاز الدوري (Circulatory System) شبكة النقل والإمداد الحيوية في جسم الإنسان؛ حيث يعمل على إيصال الأكسجين والجلوكوز إلى الخلايا، ونقل الفضلات وثاني أكسيد الكربون إلى أعضاء الإخراج.</p>
+
+<h3>1. تشريح القلب والدورات الدموية</h3>
+<p>يتكون القلب من 4 حجرات رئيسية (أذين أيمن، أذين أيسر، بطين أيمن، بطين أيسر):</p>
+<ul>
+  <li><strong>الدورة الدموية الكبرى (الجهازية - Systemic Circulation):</strong> ينقبض البطين الأيسر ذو الجدار العضلي السميك ليضخ الدم الغني بالأكسجين عبر <em>الشريان الأورطي (Aorta)</em> إلى جميع أعضاء وأنسجة الجسم.</li>
+  <li><strong>الدورة الدموية الصغرى (الرئوية - Pulmonary Circulation):</strong> ينقبض البطين الأيمن ليدفع الدم غير المؤكسج عبر <em>الشريان الرئوي</em> نحو الرئتين للتخلص من $CO_2$ والتزود بـ $O_2$.</li>
+</ul>
+
+<h3>2. الأوعية الدموية (Blood Vessels)</h3>
+<ul>
+  <li><strong>الشرايين (Arteries):</strong> تنقل الدم بعيداً عن القلب بضغط مرتفع، وتتميز بجدران عضلية سميكة ومرنة وخالية من الصمامات (باستثناء الصمامات الهلالية عند خروجها من القلب).</li>
+  <li><strong>الأوردة (Veins):</strong> تعيد الدم نحو القلب بضغط منخفض، وتتميز بجدران رقيقة وتجويف متسع وتحتوي على صمامات (Valves) تمنع رجوع الدم للخلف بفعل الجاذبية.</li>
+  <li><strong>الشعيرات الدموية (Capillaries):</strong> أوعية مجهرية جدرانها تتكون من طبقة خلوية واحدة رقيقة تسمح بتبادل الغازات والمواد الغذائية بين الدم والخلايا.</li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 ضغط الدم ومكوناته (Blood Pressure):</h4>
+  <p>المعدل المثالي للشخص البالغ هو <strong>120 / 80 mmHg</strong>:</p>
+  <ul>
+    <li><strong>الضغط الانقباضي (Systolic - 120 mmHg):</strong> يمثل ضغط الدم أثناء انقباض البطينين وضخ الدم بالشرايين.</li>
+    <li><strong>الضغط الانبساطي (Diastolic - 80 mmHg):</strong> يمثل ضغط الدم في الشرايين أثناء انبساط القلب وامتلاء الحجرات.</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  يعمل القلب كمضخة مزدوجة تدير دورتين دموية كبرى وصغرى عبر شبكة متكاملة من الشرايين والأوردة والشعيرات للحفاظ على تروية كل خلايا الجسم.
+</div>`,
+      slides:[
+        {icon:'❤️',title:['حجرات القلب','Heart Chambers'],txt:['مضخة عضلية رباعية الحجرات: أذينان لاستقبال الدم وبطينان لضخه بقوة','Four-chambered muscular pump driving systemic and pulmonary circulation'],pts:['البطين الأيسر: الأقوى لضخ الدم للجسم','البطين الأيمن: يضخ الدم للرئتين','الصمامات تضمن سريان الدم في اتجاه واحد']},
+        {icon:'🔄',title:['الدورة الكبرى والصغرى','Double Circulation'],txt:['الدورة الكبرى تغذي أنسجة الجسم بالأكسجين، والدورة الصغرى تنقي الدم في الرئتين','Systemic delivers oxygen to tissues; Pulmonary oxygenates blood in lungs'],pts:['الكبرى تبدأ من البطين الأيسر عبر الأورطي','الصغرى تبدأ من البطين الأيمن للرئتين','تبادل الغازات يتم عبر الشعيرات الرقيقة']},
+        {icon:'🩺',title:['ضغط الدم والأوعية','Blood Pressure & Vessels'],txt:['الشرايين تتحمل الضغط الانقباضي (120)، والأوردة تعتمد على الصمامات في الضغط المنخفض','Arteries handle high systolic pressure (120); veins use valves to return blood'],pts:['ضغط طبيعي: 120/80 mmHg','الشرايين: سميكة ومرنة ونابضة','الأوردة: واسعة وبها صمامات مانعة للرجوع']},
+      ],
+      quiz:[
+        {q:'لماذا يكون جدار البطين الأيسر أكثر سمكاً من جدار البطين الأيمن؟',opts:['لأنه يستقبل الدم من الرئة','لأنه يضخ الدم لمسافة أبعد ولجميع أنحاء الجسم عبر الأورطي','لأنه يحتوي على صمامات أكثر','لأنه لا يتعرض لضغط الدم'],ans:1,exp:'البطين الأيسر يحتاج إلى توليد قوة ضغط هائلة لضخ الدم المؤكسج لكافة أنسجة الجسم.'},
+        {q:'ما التركيب الموجود في الأوردة لمنع عودة الدم للأسفل؟',opts:['العضلات السميكة','الشعيرات الدموية','الصمامات (Valves)','الهيموجلوبين'],ans:2,exp:'تحتوي الأوردة على صمامات تمنع ارتداد الدم تحت تأثير الجاذبية الأرضية نظراً لضعف الضغط.'},
+        {q:'ما هو الرقم الذي يعبر عن الضغط الانبساطي الطبيعي للإنسان؟',opts:['120 mmHg','140 mmHg','80 mmHg','100 mmHg'],ans:2,exp:'80 mmHg هو القياس الطبيعي للضغط الانبساطي Diastolic.'}
+      ]
+    }
+  ],
+  math:[
+    {
+      id:'m1', ar:'تنظيم البيانات في مصفوفات (Matrices)', en:'Organizing Data in Matrices',
+      videoUrl: 'https://www.youtube.com/embed/ygnQODpeStU',
+      audioTeacherScript:`مرحباً بكم يا عباقرة الرياضيات في درس تنظيم البيانات في مصفوفات Matrices.
+المصفوفة هي ترتيب منظم لعدد من العناصر أو الأعداد في صورة صفوف أفقية Rows وأعمدة رأسية Columns بين قوسين كبيرين.
+لكل مصفوفة نظم يسمى بالإنجليزية Order أو Dimension ويكتب م مضروبة في ن، حيث م عدد الصفوف ون عدد الأعمدة. مثلاً مصفوفة بها 3 صفوف و4 أعمدة تكون على النظم 3 في 4 ويبلغ عدد عناصرها 12 عنصراً.
+هناك مصفوفات خاصة هامة جداً:
+مصفوفة الصف التي تتكون من صف واحد فقط، ومصفوفة العمود التي تتكون من عمود واحد.
+والمصفوفة المربعة Square Matrix التي يتساوى فيها عدد الصفوف مع الأعمدة مثل 2 في 2 أو 3 في 3.
+والمصفوفة الصفرية Zero Matrix ورمزها مستطيل وجميع عناصرها أصفار.
+أما مصفوفة الوحدة Identity Matrix ورمزها I فهي مصفوفة قطرية مربعة كل عناصر قطرها الرئيسي تساوي 1 وباقي العناصر أصفار.
+تتساوى مصفوفتان إذا تحقق شرطان: أن تكونا على نفس النظم تماماً، وأن يتساوى كل عنصر مع نظيره في الموضع.`,
+      content:`<h2>📐 تنظيم البيانات في مصفوفات (Matrices)</h2>
+<p><strong>المصفوفة (Matrix):</strong> هي ترتيب رياضي منظم لمجموعة من العناصر (أعداد حقيقية أو مركبة أو دوال) في صورة صفوف أفقية (Rows) وأعمدة رأسية (Columns) توضع بين قوسين، ويكون لكل موقع دلالة حسابية دقيقة.</p>
+
+<h3>1. نظم المصفوفة (Order of Matrix)</h3>
+<p>إذا كانت المصفوفة تتكون من $m$ من الصفوف و $n$ من الأعمدة، فإننا نقول إن المصفوفة على النظم <strong>$m \times n$</strong> (وتقرأ: $m$ في $n$).</p>
+<p><em>إجمالي عدد العناصر بالمصفوفة = حاصل ضرب $m \times n$.</em></p>
+<p><strong>الترميز:</strong> يرمز للعنصر الواقع في الصف رقم $i$ والعمود رقم $j$ بالرمز $a_{ij}$.</p>
+
+<h3>2. أنواع المصفوفات الخاصة (Special Matrices)</h3>
+<ul>
+  <li><strong>مصفوفة الصف (Row Matrix):</strong> تتكون من صف أفقي واحد فقط وأي عدد من الأعمدة ($1 \times n$).</li>
+  <li><strong>مصفوفة العمود (Column Matrix):</strong> تتكون من عمود رأسي واحد فقط وأي عدد من الصفوف ($m \times 1$).</li>
+  <li><strong>المصفوفة المربعة (Square Matrix):</strong> مصفوفة يتساوى فيها عدد الصفوف مع عدد الأعمدة ($m = n$).</li>
+  <li><strong>المصفوفة الصفرية (Zero Matrix):</strong> مصفوفة جميع عناصرها أصفار، ويرمز لها بالرمز المستطيل $O$.</li>
+  <li><strong>المصفوفة القطرية (Diagonal Matrix):</strong> مصفوفة مربعة تكون جميع عناصرها أصفاراً باستثناء عناصر القطر الرئيسي حيث يوجد عنصر واحد على الأقل لا يساوي صفراً.</li>
+  <li><strong>مصفوفة الوحدة (Identity Matrix - $I$):</strong> مصفوفة قطرية مربعة عناصر قطرها الرئيسي تساوي جميعها $1$ وباقي العناصر أصفار.</li>
+</ul>
+
+<h3>3. شرط تساوي مصفوفتين (Equality of Matrices)</h3>
+<p>يقال للمصفوفتين $A$ و $B$ أنهما متساويتان ($A = B$) إذا وفقط إذا تحقق الشرطان معاً:</p>
+<ol>
+  <li>أن تكون المصفوفتان على <strong>نفس النظم</strong> ($m \times n$).</li>
+  <li>أن يكون كل عنصر في $A$ مساوياً للعنصر المناظر له في $B$ لكل المواقع ($a_{ij} = b_{ij}$).</li>
+</ol>
+
+<div class="terms-box">
+  <h4>📌 مثال تطبيقي (Example):</h4>
+  <p>إذا كانت $\begin{pmatrix} x & 5 \\ 3 & y+1 \end{pmatrix} = \begin{pmatrix} 7 & 5 \\ 3 & 10 \end{pmatrix}$ فإن:</p>
+  <p>$x = 7$ و $y + 1 = 10 \implies y = 9$.</p>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  تحدد المصفوفة بأبعادها (صفوف $\times$ أعمدة). التساوي يتطلب تطابق النظم ومناظرة العناصر بدقة لحل المجاهيل والمعادلات.
+</div>`,
+      slides:[
+        {icon:'📊',title:['مفهوم النظم','Matrix Order'],txt:['مصفوفة م × ن تعني م صفاً و ن عموداً. الموقع (ص، ع) يحدد العنصر بدقة','Matrix order m × n specifies rows and columns. Position (i,j) locates elements'],pts:['الصفوف تكتب أولاً ثم الأعمدة','عدد العناصر = م × ن','تحديد العنصر: a(i,j)']},
+        {icon:'🔲',title:['المصفوفات الخاصة','Special Matrices'],txt:['مصفوفة الوحدة I والقطرية والصفرية O والمربعة تمثل أدوات الحل الأساسية في الجبر','Identity, Diagonal, Zero and Square matrices form algebraic building blocks'],pts:['الوحدة (I): القطر الرئيسي = 1','الصفرية (O): جميع عناصرها صفر','المربعة: الصفوف = الأعمدة']},
+        {icon:'⚖️',title:['تساوي مصفوفتين','Matrix Equality'],txt:['شرطان حاسمان: نفس النظم وتساوي العناصر المتناظرة في كل موضع','Two mandatory conditions: identical order & equal corresponding elements'],pts:['تطابق النظم شرط إجباري','العنصر = نظيره','تستخدم لإيجاد قيم المجاهيل الرياضية']},
+      ],
+      quiz:[
+        {q:'ما هو نظم مصفوفة تحتوي على 3 صفوف و 5 أعمدة؟',opts:['5 × 3','3 × 5','15 × 1','3 × 3'],ans:1,exp:'يكتب النظم دائماً: (عدد الصفوف) × (عدد الأعمدة) = 3 × 5.'},
+        {q:'ما هي مصفوفة الوحدة (Identity Matrix)؟',opts:['مصفوفة كل عناصرها أصفار','مصفوفة مربعة عناصر قطرها الرئيسي تساوي 1 وباقي العناصر أصفار','مصفوفة تتكون من صف واحد','مصفوفة عناصرها تساوي 10'],ans:1,exp:'مصفوفة الوحدة I هي مصفوفة قطرية مربعة جميع عناصر قطرها الرئيسي تساوي 1 وباقيها صفر.'},
+        {q:'إذا كانت المصفوفة A على النظم 2×3 والمصفوفة B على النظم 3×2، هل يمكن أن يتساويا؟',opts:['نعم إذا كانت العناصر متساوية','لا، لاختلاف النظم','نعم إذا كانت مصفوفة صفرية','نعم دائماً'],ans:1,exp:'شرط التساوي الأول هو تطابق النظم تماماً، وبما أن 2×3 لا يساوي 3×2 فلا يمكن التساوي.'}
+      ]
+    }
+  ],
+  ara:[
+    {
+      id:'ar1', ar:'البلاغة — التشبيه وأنواعه', en:'Rhetoric — Simile and Types',
+      videoUrl: 'https://www.youtube.com/embed/5aIeaFfT-H4',
+      audioTeacherScript:`أهلاً بكم في درس البلاغة لمقرر اللغة العربية، وشرح التشبيه وأنواعه.
+التشبيه هو عقد مماثلة بين شيئين هما المشبه والمشبه به في صفة مشتركة تسمى وجه الشبه بأداة تشبيه تسمى أداة التشبيه.
+أركان التشبيه أربعة: المشبه والمشبه به وهما طرفا التشبيه الأساسيان ولا يجوز حذفهما، وأداة التشبيه مثل الكاف وكأن ومثل، ووجه الشبه.
+أنواع التشبيه:
+التشبيه المفصل: وفيه تذكر الأركان الأربعة كاملة، كقولنا: الجندي كالأسد في الشجاعة.
+التشبيه المجمل: وفيه يحذف وجه الشبه أو تحذف الأداة، مثل: الجندي كالأسد، أو الجندي أسد في الشجاعة.
+التشبيه المؤكد: وفيه تحذف أداة التشبيه فقط.
+التشبيه البليغ: وهو أعلى درجات التشبيه وأجملها، وفيه تحذف الأداة ووجه الشبه معاً ويبقى الطرفان الأساسيان فقط: المشبه والمشبه به، كقولنا: الجندي أسد، أو العلم نور.
+وسر جمال التشبيه يكون إما التشخيص إذا شبهنا غير العاقل بعاقل، أو التجسيم إذا شبهنا المعنوي بمادي، أو التوضيح إذا تساوى الطرفان.`,
+      content:`<h2>📖 البلاغة: التشبيه وأركانه وأنواعه</h2>
+<p><strong>التشبيه:</strong> هو بيان أن شيئاً أو أشياء شاركت غيرها في صفة أو أكثر، بواسطة أداة ملفوظة أو ملحوظة، لغرض يقصده المتكلم.</p>
+
+<h3>1. أركان التشبيه الأربعة</h3>
+<ul>
+  <li><strong>المشبه:</strong> الموضوع المراد تبيينه أو تجميله أو تقبيحه (ركن أساسي).</li>
+  <li><strong>المشبه به:</strong> الشيء الذي يُلحق به المشبه لصفة واضحة فيه (ركن أساسي).</li>
+  <li><strong>أداة التشبيه:</strong> قد تكون اسماً (مثل، شبه)، أو فعلاً (يشبه، يماثل)، أو حرفاً (الكاف، كأن).</li>
+  <li><strong>وجه الشبه:</strong> الوصف المشترك الذي يلتقي فيه المشبه والمشبه به، ويشترط أن يكون في المشبه به أقوى.</li>
+</ul>
+
+<h3>2. أنواع التشبيه المفرد</h3>
+<ul>
+  <li><strong>التشبيه المفصل:</strong> ما ذُكرت فيه الأركان الأربعة كاملة (مثال: <em>المعلم كالبحر في العطاء</em>).</li>
+  <li><strong>التشبيه المجمل:</strong> ما حُذف منه وجه الشبه أو حُذفت منه الأداة (مثال: <em>المعلم كالبحر</em> أو <em>المعلم بحر في العطاء</em>).</li>
+  <li><strong>التشبيه المؤكد:</strong> ما حُذفت منه أداة التشبيه (مثال: <em>أنت نجم في الرفعة والضياء</em>).</li>
+  <li><strong>التشبيه البليغ:</strong> ما حُذفت منه الأداة ووجه الشبه معاً، وبقي المشبه والمشبه به فقط (مثال: <em>العلم نور</em>، <em>الأم مدرسة</em>). ويأتي على صور: المبتدأ والخبر، الحال وصاحبها، المفعول المطلق، أو إضافة المشبه به إلى المشبه.</li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 سر جمال التشبيه:</h4>
+  <ul>
+    <li><strong>التشخيص:</strong> عندما تشبه غير العاقل بشخص عاقل (مثال: <em>الزمان ينصحني</em>).</li>
+    <li><strong>التجسيم:</strong> عندما تشبه أمراً معنوياً مجرداً بشيء مادي ملموس (مثال: <em>الصبر مفتاح الفرج</em>).</li>
+    <li><strong>التوضيح:</strong> عند تشبيه مادي بمادي أو معنوي بمعنوي (مثال: <em>المعركة كالجحيم</em>).</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  التشبيه وسيلة تصويرية قوية، وأعلاها بلاغة التشبيه البليغ لاقتصاره على طرفي التشبيه فقط مما يوحي باتحادهما التام.
+</div>`,
+      slides:[
+        {icon:'📖',title:['أركان التشبيه','Elements of Simile'],txt:['أربعة أركان: المشبه والمشبه به (أساسيان) والأداة ووجه الشبه','Four elements: Topic, Vehicle, Tool, and Common Feature'],pts:['المشبه والمشبه به لا يحذفان معاً','الأداة قد تكون حرفاً أو اسماً أو فعلاً','وجه الشبه يجب أن يكون أقوى في المشبه به']},
+        {icon:'✨',title:['التشبيه البليغ','The Eloquent Metaphor'],txt:['أعلى أنواع التشبيه وفيه تُحذف الأداة ووجه الشبه: الجندي أسد','Most powerful form retaining only topic and vehicle: Knowledge is light'],pts:['حذف الأداة ووجه الشبه','يوحي بتطابق المشبه والمشبه به','صورته: مبتدأ وخبر أو مفعول مطلق']},
+        {icon:'🎨',title:['أسرار الجمال','Rhetorical Aesthetics'],txt:['التشخيص (إعطاء صفة العاقل)، التجسيم (المعنوي إلى مادي)، والتوضيح','Personification, Embodiment, and Clarification'],pts:['التشخيص: غير عاقل بعاقل','التجسيم: معنوي بمادي','التوضيح: مادي بمادي أو معنوي بمعنوي']},
+      ],
+      quiz:[
+        {q:'ما نوع التشبيه في قول الشاعر: "العلم نور يضيء الدروب" بحذف الأداة؟',opts:['تشبيه مفصل','تشبيه مجمل','تشبيه تمثيلي','تشبيه ضمني'],ans:1,exp:'حذف الأداة مع بقاء وجه الشبه أو العكس يجعل التشبيه مجملاً.'},
+        {q:'ما هو التشبيه الذي تحذف منه أداة التشبيه ووجه الشبه معاً؟',opts:['التشبيه البليغ','التشبيه المفصل','التشبيه المجمل','التشبيه المؤكد'],ans:0,exp:'التشبيه البليغ يتكون من المشبه والمشبه به فقط (مثل: الصبر كنز).'},
+        {q:'عند تشبيه "العدل" وهو معنى بالـ "ميزان" وهو جسم مادي، ما سر جمال التشبيه؟',opts:['التشخيص','التوضيح','التجسيم','المجاز'],ans:2,exp:'تحويل المعنوي إلى شيء مادي ملموس يسمى في البلاغة بالتجسيم.'}
+      ]
+    }
+  ],
+  eng:[
+    {
+      id:'e1', ar:'Present Simple vs Past Simple', en:'Grammar: Present Simple vs Past Simple',
+      videoUrl: 'https://www.youtube.com/embed/L9AWrJnhsRI',
+      audioTeacherScript:`مرحباً بكم يا شباب في درس الـ Grammar لمادة اللغة الإنجليزية والمخصص للمقارنة بين زمنين أساسيين: زمن المضارع البسيط Present Simple وزمن الماضي البسيط Past Simple.
+نبدأ بالـ Present Simple: نستخدمه للتعبير عن الحقائق العلمية Facts والعادات المتكررة Habits والمواعيد الثابتة Timetables.
+تكوينه: مع الضمائر I, We, They, You نضع الفعل في المصدر مثل: They study hard.
+أما مع المفرد He, She, It نضيف للفعل حرف s أو es مثل: The Sun rises in the east.
+الكلمات الدالة Key words: always, usually, often, every day.
+أما زمن الماضي البسيط Past Simple: فنستخدمه للتعبير عن أحداث وقعت وانتهت تماماً في الماضي Finished actions.
+تكوينه: التصريف الثاني للفعل بزيادة ed للأفعال المنتظمة مثل: played, watched، أو حفظ الأفعال الشاذة Irregular verbs مثل: go تتحول إلى went و see تتحول إلى saw.
+الكلمات الدالة: yesterday, last week, ago.
+النفي: في المضارع نستخدم don't أو doesn't، وفي الماضي نستخدم didn't متبوعة بمصدر الفعل Base form.`,
+      content:`<h2>🌐 Grammar: Present Simple vs. Past Simple</h2>
+<p>Understanding the distinction between <strong>Present Simple</strong> and <strong>Past Simple</strong> is fundamental for accurate English communication and narrative writing.</p>
+
+<h3>1. The Present Simple Tense (المضارع البسيط)</h3>
+<p><strong>Usage (الاستخدام):</strong></p>
+<ul>
+  <li><strong>Habits & Routines (العادات المتكررة):</strong> <em>I walk to school every morning.</em></li>
+  <li><strong>Universal Facts & Scientific Truths (الحقائق الثابتة):</strong> <em>Water boils at 100°C.</em></li>
+  <li><strong>Fixed Schedules (المواعيد الثابتة للمواصلات والامتحانات):</strong> <em>The train leaves at 7:30 PM.</em></li>
+</ul>
+<p><strong>Form (التكوين):</strong></p>
+<ul>
+  <li>Subject ($I / They / We / You$) + Base Verb: <em>They play tennis.</em></li>
+  <li>Subject ($He / She / It$) + Verb + $-s / -es / -ies$: <em>He studies biology every day.</em></li>
+  <li><strong>Negative:</strong> $don't / doesn't$ + Infinitive (<em>He doesn't eat fast food</em>).</li>
+</ul>
+
+<h3>2. The Past Simple Tense (الماضي البسيط)</h3>
+<p><strong>Usage (الاستخدام):</strong> أحداث بدأت واكتملت تماماً في وقت محدد في الماضي (Completed past actions).</p>
+<p><strong>Form (التكوين):</strong> التصريف الثاني للفعل (Second form of the verb):</p>
+<ul>
+  <li><strong>Regular Verbs (أفعال منتظمة):</strong> Add $-ed$ (<em>watch $\to$ watched, visit $\to$ visited</em>).</li>
+  <li><strong>Irregular Verbs (أفعال غير منتظمة):</strong> Memorized forms (<em>go $\to$ went, write $\to$ wrote, buy $\to$ bought</em>).</li>
+  <li><strong>Negative:</strong> $didn't$ + Base Verb (<em>They didn't attend the lecture yesterday</em>).</li>
+  <li><strong>Key Signal Words:</strong> <em>yesterday, last month, two days ago, in the past, once.</em></li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 Contrast Summary Table:</h4>
+  <ul>
+    <li><strong>Present:</strong> <em>She visits her grandmother every Friday.</em> (Repeated habit)</li>
+    <li><strong>Past:</strong> <em>She visited her grandmother last Friday.</em> (Completed action)</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 Lesson Summary:</strong>
+  Use Present Simple for recurring truths and routines with $-s$ for singular subjects. Use Past Simple for completed historical or past events with regular $-ed$ or irregular second verb forms.
+</div>`,
+      slides:[
+        {icon:'🔄',title:['Present Simple','المضارع البسيط'],txt:['Used for habits, facts, and scheduled timetables. Add -s with singular He/She/It','يستخدم للعادات والحقائق والمواعيد الثابتة'],pts:['Habits & Facts: Water freezes at 0°C','Keywords: always, usually, every day','Negation: don\'t / doesn\'t + infinitive']},
+        {icon:'⏳',title:['Past Simple','الماضي البسيط'],txt:['Used for completed actions at specific past times. Formed by 2nd verb form or -ed','يستخدم لأحداث بدأت وانتهت في الماضي'],pts:['Completed events in the past','Keywords: yesterday, ago, last week','Negation: didn\'t + base form']},
+        {icon:'⚖️',title:['Comparison & Usage','المقارنة والاستخدام'],txt:['I study (routine) vs. I studied yesterday (finished action)','مقارنة واضحة بين العادة والحدث المكتمل'],pts:['Present: Does he play? Yes, he does.','Past: Did he play? Yes, he did.','Always revert to base verb after do/does/did']},
+      ],
+      quiz:[
+        {q:'Complete: "The Earth _______ around the Sun as a scientific fact."',opts:['revolve','revolved','revolves','is revolving'],ans:2,exp:'الحقائق العلمية الثابتة تعامل بزمن المضارع البسيط مع إضافة s للمفرد Earth.'},
+        {q:'Choose the correct negative: "We _______ visit the museum yesterday because it was closed."',opts:['don\'t','didn\'t','weren\'t','doesn\'t'],ans:1,exp:'نستخدم didn\'t لنفي الماضي البسيط مع وجود الكلمة الدالة yesterday.'},
+        {q:'What is the past simple form of the irregular verb "teach"?',opts:['teached','taught','thought','teaching'],ans:1,exp:'الفعل الشاذ teach تصريفه في الماضي البسيط هو taught.'}
+      ]
+    }
+  ],
+  phil:[
+    {
+      id:'p1', ar:'مفهوم التفكير الإنساني وأهميته', en:'Human Thinking and Significance',
+      videoUrl: 'https://www.youtube.com/embed/9BqL9m1kKzU',
+      audioTeacherScript:`أهلاً بكم في مادة الفلسفة والمنطق، ومدخل التفكير الإنساني.
+التفكير هو الهبة العظمى التي منحها الله للإنسان وميزه بها عن سائر الكائنات الحية؛ ولذلك يُعرف الفلاسفة الإنسان بأنه المفكر بطبعه.
+التفكير عملية ذهنية نرسم بها خريطة العمل المؤدي إلى تحقيق هدف معين.
+متى يفكر الإنسان؟ في عدة مواقف يومية هامة:
+أولاً: تنظيم التفكير، عندما تنظم جدول مذاكرتك.
+ثانياً: تذكر الماضي، عندما تتذكر أصدقاءك وتجاربك السابقة.
+ثالثاً: التخطيط للمستقبل، عندما تحدد أهدافك وتطلعاتك.
+رابعاً: حل المشكلات، عندما تساعد نفسك أو صديقك في تجاوز عقبة ما.
+أما خصائص التفكير الإنساني فهي: نشاط عقلي إنساني لا يعتمد على الإحساس فقط بل على الخبرات السابقة، إدراك للقوانين العامة للموجودات، ويتم التعبير عنه في شكل لفظي رمزي فاللغة والفكر وجهان لعملة واحدة.`,
+      content:`<h2>💭 مبادئ التفكير الفلسفي: مفهوم التفكير الإنساني</h2>
+<p>يُعد <strong>التفكير الإنساني</strong> أعظم نعمة ميز الله بها الإنسان وفضله على سائر المخلوقات، وقد أطلق الفلاسفة والمفكرون على الإنسان لقب <em>"المفكر بطبعه"</em>، فالحضارة البشرية هي نتاج متراكم لجهود العقل الواعي.</p>
+
+<h3>1. مفهوم التفكير (Concept of Thinking)</h3>
+<p>هو عملية ذهنية معرفية غير مرئية نرسم بها خريطة العمل التي تؤدي إلى تحقيق هدف ما، أو إيجاد حلول لمشكلات حياتية وفكرية معقدة.</p>
+
+<h3>2. المواقف والحالات التي تثير النشاط العقلي</h3>
+<ul>
+  <li><strong>تنظيم التفكير:</strong> كأن ترى طالباً متفوقاً يحدد أولويات يومه وجدول استذكاره بدقة بالغة.</li>
+  <li><strong>تذكر الماضي:</strong> استرجاع الخبرات والذكريات والمعلومات السابقة للاستفادة منها في الحاضر.</li>
+  <li><strong>التخطيط للمستقبل:</strong> رسم خطة واضحة للأهداف الدراسية والمهنية القادمة وتحديد الوسائل المطلوبة.</li>
+  <li><strong>حل المشكلات:</strong> التدخل الفكري المنهجي لمساعدة الذات أو الآخرين في الخروج من مأزق أو صعوبة.</li>
+</ul>
+
+<h3>3. أهم خصائص التفكير الإنساني</h3>
+<ul>
+  <li><strong>نشاط عقلي إنساني:</strong> لا يعتمد فقط على إحساس الفرد بل يتفاعل مع خبراته ومعلوماته السابقة.</li>
+  <li><strong>إدراك للقوانين العامة للموجودات:</strong> استخدام الملاحظة والخبرة للوصول إلى المبادئ الكلية التي تحكم الظواهر.</li>
+  <li><strong>يتم التعبير عنه في شكل لفظي رمزي:</strong> اللغة هي الفكر المنطوق، والتفكير هو اللغة غير المنطوقة (وجهان لعملة واحدة).</li>
+  <li><strong>يرتبط ارتباطاً وثيقاً بالنشاط العملي:</strong> التفكير يدفع الإنسان لتغيير واقعه المحيط وتحسين ظروف حياته.</li>
+</ul>
+
+<div class="terms-box">
+  <h4>📌 أهمية التفكير للإنسان والمجتمع:</h4>
+  <ul>
+    <li>تحقيق المنفعة العملية والشخصية للفرد من خلال خوض غمار المنافسة والنجاح.</li>
+    <li>تحقيق الصحة النفسية والراحة الفكرية والتكيف مع المتغيرات السريعة.</li>
+    <li>اكتساب القدرة على التحليل والتقويم والنقد وعدم الانقياد وراء الأفكار الهدامة والشائعات.</li>
+  </ul>
+</div>
+
+<div class="summary-box">
+  <strong>📝 ملخص الدرس (Summary):</strong>
+  التفكير نشاط عقلي جوهري ينعكس عبر اللغة ويقود السلوك العملي للأفراد لتحقيق النجاح والتكيف وحل المشكلات المجتمعية.
+</div>`,
+      slides:[
+        {icon:'🧠',title:['مفهوم التفكير','Concept of Thinking'],txt:['عملية ذهنية راقية ترسم خريطة العمل لتحقيق الأهداف وحل المشكلات','Mental cognitive process mapping actions toward goals and solutions'],pts:['هبة وميزة للإنسان على سائر الكائنات','نواة بناء الحضارات الإنسانية','يدفع نحو التغيير الإيجابي']},
+        {icon:'🧭',title:['مواقف تثير العقل','Thinking Situations'],txt:['أربعة مواقف: تنظيم التفكير، تذكر الماضي، التخطيط للمستقبل، وحل المشكلات','Four triggers: Organizing, Remembering past, Future planning, Problem solving'],pts:['التنظيم: جدولة الأهداف والمهام','التذكر: استدعاء الخبرات القديمة','التخطيط: تحديد الطموحات المستقبلية']},
+        {icon:'🗣️',title:['الفكر واللغة','Thought & Language'],txt:['اللغة هي الفكر المنطوق والفكر هو لغة صامتة، وتكاملها يمكّن الإنسان من التعبير والابتكار','Language is spoken thought; thought is silent language - inseparable pair'],pts:['التعبير في شكل لفظي ورمزي','إدراك القوانين العامة للكون','تعزيز الصحة النفسية والقدرة على النقد']},
+      ],
+      quiz:[
+        {q:'عندما يساعد طالب زميله في تنظيم وقته واجتياز صعوبة دراسية، أي موقف من مواقف التفكير يمثل ذلك؟',opts:['تذكر الماضي','حل المشكلات وتنظيم التفكير','التفكير الخرافي','التأمل الصامت'],ans:1,exp:'مساعدة الزميل في التغلب على عقبة ووضع خطة هو تطبيق عملي لحل المشكلات وتنظيم التفكير.'},
+        {q:'ما العلاقة بين اللغة والتفكير وفق مبادئ الفلسفة؟',opts:['لا توجد أي علاقة بينهما','اللغة منفصلة تماماً عن الذهن','وجهان لعملة واحدة؛ فاللغة فكر منطوق','التفكير يلغي الحاجة للغة'],ans:2,exp:'الفكر واللغة وجهان لعملة واحدة يعبر أحدهما عن الآخر بصورة رمزية ولفظية.'},
+        {q:'أي الخصائص الآتية تجعل التفكير وسيلة لحماية الفرد من الشائعات والأفكار الخاطئة؟',opts:['القدرة على التحليل والتقويم والنقد','التذكر السطحي','النشاط الحسي المؤقت','الانقياد للأهواء'],ans:0,exp:'التفكير الفلسفي النقدي يمنح الإنسان القدرة على فحص الأدلة والتحليل دون تصديق أعمى.'}
+      ]
+    }
+  ],
+  lang2:{
+    german:[
+      {id:'g1',ar:'الأساسيات والتحيات — ألماني',en:'Basics & Greetings — German',
+       videoUrl: 'https://www.youtube.com/embed/jZ_y8uLp-w0',
+       audioTeacherScript:`أهلاً بكم في درس اللغة الألمانية Deutsch. سنتعلم أهم التحيات والأرقام بالعربي مع نطق الكلمات بالألماني. Guten Morgen تعني صباح الخير، Guten Tag مرحباً أو نهارك سعيد، و Tschüss تعني وداعاً أو مع السلامة. الأرقام: eins واحد، zwei اثنان، drei ثلاثة، vier أربعة، fünf خمسة.`,
+       content:`<h2>🇩🇪 الألمانية (Deutsch) — الأساسيات والتحيات</h2>
+<p><strong>التحيات اليومية (Begrüßungen):</strong></p>
+<ul>
+  <li><em>Guten Morgen</em> = صباح الخير (تقال صباحاً)</li>
+  <li><em>Guten Tag</em> = مرحباً / نهارك سعيد (تقال طوال اليوم)</li>
+  <li><em>Guten Abend</em> = مساء الخير</li>
+  <li><em>Auf Wiedersehen</em> = مع السلامة (رسمي) | <em>Tschüss</em> = وداعاً (غير رسمي)</li>
+</ul>
+<div class="terms-box">
+  <h4>📌 الأرقام (Zahlen):</h4>
+  <p>1: eins | 2: zwei | 3: drei | 4: vier | 5: fünf | 6: sechs | 7: sieben | 8: acht | 9: neun | 10: zehn</p>
+</div>
+<div class="summary-box">
+  <strong>📝 ملخص:</strong> أساسيات التواصل بالألمانية تبدأ بالتحية والسؤال عن الحال: <em>Wie geht's?</em> (كيف حالك؟).
+</div>`,
+       slides:[{icon:'🇩🇪',title:['تحيات ألمانية','German Greetings'],txt:['Guten Morgen = صباح الخير | Guten Tag = مرحباً | Tschüss = مع السلامة','Everyday German greetings'],pts:['Guten Morgen = صباح الخير','Guten Tag = نهارك سعيد','Auf Wiedersehen = مع السلامة']}],
+       quiz:[{q:'ما معنى كلمة "Guten Tag" بالألمانية؟',opts:['مساء الخير','تصبح على خير','مرحباً / نهارك سعيد','شكراً'],ans:2,exp:'Guten Tag تعني نهارك سعيد أو مرحباً وتستخدم طوال ساعات النهار.'}]
+      }
+    ],
+    french:[
+      {id:'f1',ar:'الأساسيات والتحيات — فرنساوي',en:'Basics & Greetings — French',
+       videoUrl: 'https://www.youtube.com/embed/hd0_GZHHWKs',
+       audioTeacherScript:`أهلاً بكم في درس اللغة الفرنسية Français. سنتعلم التحيات باللغة العربية مع ذكر المصطلح بالفرنسي: Bonjour صباح الخير ومرحباً، Bonsoir مساء الخير، Au revoir إلى اللقاء، و Merci شكراً جزيلاً. الأرقام: un واحد، deux اثنان، trois ثلاثة، quatre أربعة، cinq خمسة.`,
+       content:`<h2>🇫🇷 الفرنسية (Français) — الأساسيات والتحيات</h2>
+<p><strong>التحيات والتواصل (Les Salutations):</strong></p>
+<ul>
+  <li><em>Bonjour</em> = صباح الخير / أهلاً</li>
+  <li><em>Bonsoir</em> = مساء الخير</li>
+  <li><em>Bonne nuit</em> = تصبح على خير</li>
+  <li><em>Au revoir</em> = إلى اللقاء | <em>Salut</em> = أهلاً / سلام</li>
+  <li><em>Merci beaucoup</em> = شكراً جزيلاً</li>
+</ul>
+<div class="terms-box">
+  <h4>📌 الأرقام (Les Nombres):</h4>
+  <p>1: un | 2: deux | 3: three | 4: quatre | 5: cinq | 6: six | 7: sept | 8: huit | 9: neuf | 10: dix</p>
+</div>
+<div class="summary-box">
+  <strong>📝 ملخص:</strong> التعبير عن التحية في الفرنسية بسيط ويعكس الذوق الرفيع.
+</div>`,
+       slides:[{icon:'🇫🇷',title:['تحيات فرنسية','French Greetings'],txt:['Bonjour = صباح الخير | Bonsoir = مساء الخير | Merci = شكراً','Basic French expressions'],pts:['Bonjour = صباح الخير / مرحباً','Au revoir = إلى اللقاء','Merci = شكراً']}],
+       quiz:[{q:'ما معنى "Bonjour" بالفرنسية؟',opts:['مساء الخير','صباح الخير / أهلاً','إلى اللقاء','شكراً'],ans:1,exp:'Bonjour هي التحية الرسمية والصباحية الأشهر في فرنسا.'}]
+      }
+    ],
+    italian:[
+      {id:'i1',ar:'الأساسيات — إيطالي',en:'Basics — Italian',
+       videoUrl: 'https://www.youtube.com/embed/k8v2q9k8jR0',
+       audioTeacherScript:`أهلاً بكم في اللغة الإيطالية Italiano. نشرح التحيات بالعربي مع نطق الكلمات الإيطالية: Buongiorno صباح الخير، Buonasera مساء الخير، Ciao مرحباً ومع السلامة، و Grazie شكراً. الأرقام: uno, due, tre, quattro, cinque.`,
+       content:`<h2>🇮🇹 الإيطالية (Italiano) — الأساسيات</h2>
+<p><strong>التحيات (Saluti):</strong></p>
+<ul>
+  <li><em>Buongiorno</em> = صباح الخير / نهارك سعيد</li>
+  <li><em>Buonasera</em> = مساء الخير</li>
+  <li><em>Ciao</em> = أهلاً / مع السلامة (بين الأصدقاء)</li>
+  <li><em>Arrivederci</em> = إلى اللقاء (رسمي)</li>
+  <li><em>Grazie</em> = شكراً</li>
+</ul>
+<div class="summary-box"><strong>📝 ملخص:</strong> الإيطالية لغة موسيقية سهلة النطق.</div>`,
+       slides:[{icon:'🇮🇹',title:['تحيات إيطالية','Italian Greetings'],txt:['Buongiorno = صباح الخير | Ciao = مرحباً | Grazie = شكراً','Standard Italian expressions'],pts:['Buongiorno = صباح الخير','Ciao = أهلاً / وداعاً','Grazie = شكراً']}],
+       quiz:[{q:'ما معنى "Grazie" بالإيطالية؟',opts:['أهلاً','شكراً','صباح الخير','عفواً'],ans:1,exp:'Grazie تعني شكراً.'}]
+      }
+    ],
+    spanish:[
+      {id:'sp1',ar:'الأساسيات — إسباني',en:'Basics — Spanish',
+       videoUrl: 'https://www.youtube.com/embed/DAp_v7BPyl4',
+       audioTeacherScript:`أهلاً بكم في اللغة الإسبانية Español. نشرح التحيات بالعربي: Buenos días صباح الخير، Buenas tardes مساء الخير، Hola مرحباً، و Gracias شكراً. الأرقام: uno, due, tres, cuatro, cinco.`,
+       content:`<h2>🇪🇸 الإسبانية (Español) — الأساسيات</h2>
+<p><strong>التحيات (Saludos):</strong></p>
+<ul>
+  <li><em>Buenos días</em> = صباح الخير</li>
+  <li><em>Buenas tardes</em> = مساء الخير</li>
+  <li><em>¡Hola!</em> = مرحباً</li>
+  <li><em>Adiós</em> = مع السلامة</li>
+  <li><em>Muchas gracias</em> = شكراً جزيلاً</li>
+</ul>
+<div class="summary-box"><strong>📝 ملخص:</strong> الإسبانية من أكثر اللغات انتشاراً في العالم.</div>`,
+       slides:[{icon:'🇪🇸',title:['تحيات إسبانية','Spanish Greetings'],txt:['Buenos días = صباح الخير | ¡Hola! = مرحباً | Gracias = شكراً','Standard Spanish greetings'],pts:['¡Hola! = مرحباً','Buenos días = صباح الخير','Adiós = وداعاً']}],
+       quiz:[{q:'ما معنى "¡Hola!" بالإسبانية؟',opts:['صباح الخير','مع السلامة','مرحباً','شكراً'],ans:2,exp:'Hola هي التحية العامة في الإسبانية وتعني مرحباً.'}]
+      }
+    ]
+  }
+};
+
+// Comprehensive exam questions
+const EXAM_QS = {
+  hist:[
+    {q:'من أول من وحّد بلاد العراق القديم في مملكة متحدة عام 2350 ق.م؟',opts:['حمورابي','الملك سرجون الأول','نبوخذ نصر الثاني','سنحاريب'],ans:1,exp:'الملك سرجون الأول الأكادي هو أول من وحد العراق واتخذ أكاد عاصمة.'},
+    {q:'ما اللقب الذي أطلقه الإغريق على الفينيقيين؟',opts:['الشعب الأزرق','شعب البحر','الشعب الأحمر (فينكس)','ملوك الجبال'],ans:2,exp:'فينكس تعني الشعب الأحمر أو الأرجواني نسبة إلى الصبغة المستخرجة من القواقع.'},
+    {q:'أي المدن الآتية لم تكن مدينة فينيقية بل سومرية؟',opts:['صيدا','مدينة أور','صور','جُبيل'],ans:1,exp:'أور مدينة سومرية في بلاد الرافدين، وليست فينيقية.'},
+  ],
+  sci:[
+    {q:'ما القوة الناتجة عن تبخر الماء من ثغور أوراق النبات والتي تسحب عمود الماء؟',opts:['قوة التماسك','قوة الشد الناشئة عن النتح (Transpiration Pull)','الضغط الاسموزي','النقل النشط'],ans:1,exp:'فقدان الماء بالنتح يولد شد يسحب عمود الماء في الخشب لأعلى.'},
+    {q:'أين يتم التبادل الفعلي للغازات والمواد الغذائية بين الدم وخلايا الجسم؟',opts:['في الشريان الأورطي','في الأوردة الكبيرة','في الشعيرات الدموية (Capillaries)','في صمامات القلب'],ans:2,exp:'جدران الشعيرات الرقيقة والمؤلفة من طبقة خلوية واحدة تسمح بتبادل الغازات.'},
+  ],
+  math:[
+    {q:'ما نظم مصفوفة تحتوي على صفين و 4 أعمدة؟',opts:['4 × 2','2 × 4','8 × 1','2 × 2'],ans:1,exp:'تكتب الصفوف أولاً ثم الأعمدة: 2 × 4.'},
+    {q:'مصفوفة قطرية جميع عناصر قطرها الرئيسي تساوي 1 وباقي العناصر أصفار، هي:',opts:['المصفوفة الصفرية','المصفوفة المربعة العادية','مصفوفة الوحدة (I)','مصفوفة الصف'],ans:2,exp:'هذا هو التعريف الرياضي الدقيق لمصفوفة الوحدة Identity Matrix.'},
+  ]
+};
+
+// Mock students
+const STUDENTS = [
+  {id:1,name:'سارة أحمد',pts:285,prog:80,last:'اليوم'},
+  {id:2,name:'محمد علي',pts:240,prog:65,last:'أمس'},
+  {id:3,name:'نور حسن',pts:195,prog:55,last:'اليوم'},
+  {id:4,name:'أحمد سامي',pts:160,prog:45,last:'منذ يومين'},
+];
+
+// ====================================================
+// AUTHENTICATION & REMEMBER ME
+// ====================================================
+function chooseRole(r){
+  APP.role = r;
+  document.getElementById('auth-h').textContent = r==='student'?'مرحباً يا بطل! 🎒':r==='teacher'?'مرحباً يا أستاذنا! 👨‍🏫':'مرحباً بولي الأمر! 👨‍👩‍👦';
+  document.getElementById('auth-sub').textContent = 'سجل دخولك لمتابعة تجربة Learnify الممتعة';
+  goScreen('s-auth');
+}
+
+function aMode(m){
+  document.querySelectorAll('.at').forEach((t,i)=>t.classList.toggle('on',(m==='login'&&i===0)||(m==='reg'&&i===1)));
+  ['f-name','f-school','f-lang2'].forEach(id=>document.getElementById(id).style.display='none');
+  if(m==='reg'){
+    document.getElementById('f-name').style.display='';
+    if(APP.role==='student'){
+      document.getElementById('f-school').style.display='';
+      document.getElementById('f-lang2').style.display='';
+    }
+  }
+}
+
+function doAuth(){
+  const e = document.getElementById('i-email').value.trim();
+  const pass = document.getElementById('i-pass').value.trim();
+  const remember = document.getElementById('i-remember').checked;
+  if(!e || !pass){
+    toast('⚠️ يرجى إدخال البريد الإلكتروني وكلمة المرور');
+    return;
+  }
+  APP.email = e;
+  APP.name = document.getElementById('i-name').value.trim() || APP.name || e.split('@')[0];
+  APP.school = document.getElementById('i-school')?.value || APP.school || 'arabic';
+  APP.lang2 = document.getElementById('i-lang2')?.value || APP.lang2 || 'german';
+  
+  if(remember){
+    localStorage.setItem('learnify_remember_me', 'true');
+  } else {
+    localStorage.removeItem('learnify_remember_me');
+  }
+  saveState();
+  initApp();
+}
+
+function initApp(){
+  goScreen('s-app');
+  ['nav-s','nav-t','nav-p'].forEach(id=>document.getElementById(id).style.display='none');
+  const roleCode = {student:'s',teacher:'t',parent:'p'}[APP.role] || 's';
+  document.getElementById('nav-'+roleCode).style.display='';
+  document.getElementById('u-av').textContent = APP.name ? APP.name.charAt(0) : '؟';
+  document.getElementById('u-name').textContent = APP.name || 'طالب';
+  document.getElementById('u-role').textContent = {student:'طالب',teacher:'معلم',parent:'ولي أمر'}[APP.role] || 'طالب';
+  updatePtsUI();
+  gt(APP.role==='teacher'?'t-dash':APP.role==='parent'?'p-dash':'dashboard');
+}
+
+function logout(){
+  localStorage.removeItem('learnify_remember_me');
+  APP.role = '';
+  saveState();
+  goScreen('s-land');
+}
+
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function toggleSidebar(){
+  const sb = document.getElementById('sidebar');
+  sb.classList.toggle('mobile-open');
+}
+
+document.addEventListener('click', (e)=>{
+  const sb = document.getElementById('sidebar');
+  const btn = document.querySelector('.mob-menu-btn');
+  if(sb && sb.classList.contains('mobile-open') && !sb.contains(e.target) && !btn.contains(e.target)){
+    sb.classList.remove('mobile-open');
+  }
+});
+
+// ====================================================
+// NAVIGATION & ROUTING
+// ====================================================
+const PAGE_TITLES = {
+  dashboard:'الرئيسية',
+  subjects:'الدروس التعليمية',
+  's-exams':'امتحانات المعلم',
+  exam:'الامتحان الشامل',
+  ai:'المساعد الذكي AI',
+  messages:'الرسائل والمحادثات',
+  notes:'ملاحظاتي وتسجيلاتي',
+  calendar:'جدول دروسي ومواعيدي',
+  achievements:'إنجازاتي والنقاط',
+  qr:'QR Code المشاركة',
+  't-dash':'لوحة المعلم',
+  't-exams':'إدارة الامتحانات',
+  't-stu':'قائمة الطلاب',
+  'p-dash':'متابعة الأبناء',
+  'p-prog':'تقرير التقدم'
+};
+
+function gt(t){
+  const sb = document.getElementById('sidebar');
+  if(sb) sb.classList.remove('mobile-open');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const b = document.querySelector(`.ni[onclick*="${t}"]`);
+  if(b) b.classList.add('on');
+  document.getElementById('page-t').textContent = PAGE_TITLES[t] || t;
+  renderTab(t);
+}
+
+function renderTab(t){
+  const c = document.getElementById('content');
+  if(t==='dashboard') c.innerHTML = renderDash();
+  else if(t==='subjects') c.innerHTML = renderSubjects();
+  else if(t==='s-exams') c.innerHTML = renderStudentExams();
+  else if(t==='exam') c.innerHTML = renderExamHome();
+  else if(t==='ai'){ c.innerHTML = renderAI(); initChat(); }
+  else if(t==='messages') c.innerHTML = renderMessagesPage();
+  else if(t==='notes') c.innerHTML = renderNotes();
+  else if(t==='calendar'){ c.innerHTML = renderCalendar(); initCalendar(); }
+  else if(t==='achievements') c.innerHTML = renderAchievements();
+  else if(t==='qr') c.innerHTML = renderQR();
+  else if(t==='t-dash') c.innerHTML = renderTDash();
+  else if(t==='t-exams') c.innerHTML = renderTExamsDashboard();
+  else if(t==='t-stu') c.innerHTML = renderTStudents();
+  else if(t==='p-dash') c.innerHTML = renderPDash();
+  else if(t==='p-prog') c.innerHTML = renderPProg();
+}
+
+// ====================================================
+// DASHBOARD
+// ====================================================
+function renderDash(){
+  const is = APP.lang==='en';
+  return `
+  <div class="g4" style="margin-bottom:1.25rem;">
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(124,58,237,0.15);">⭐</div><div><div class="sv">${APP.pts}</div><div class="sl">${is?'Total Points':'نقاطي'}</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(16,185,129,0.15);">📚</div><div><div class="sv">${Object.keys(APP.readDone).length}</div><div class="sl">${is?'Lessons Completed':'دروس تمت قراءتها'}</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(245,158,11,0.15);">✍️</div><div><div class="sv">${Object.keys(APP.bestScores).length}</div><div class="sl">${is?'Quizzes Mastered':'كويزات منجزة'}</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(239,68,68,0.15);">🔥</div><div><div class="sv">3</div><div class="sl">${is?'Day Streak':'أيام متتالية'}</div></div></div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="sec-t">📚 ${is?'Academic Subjects':'المواد الدراسية'}</div>
+      ${getAllSubjects().map(s=>`
+        <div class="lesson-row" onclick="openSubject('${s.id}')">
+          <div class="lnum" style="background:${s.color}22;color:${s.color};">${s.icon}</div>
+          <div class="li2"><div class="lt">${is?s.en:s.ar}</div><div class="lm">${(getLessonsForSubj(s.id)||[]).length} ${is?'comprehensive lessons':'دروس مشروحة بالتفصيل'}</div></div>
+          <span class="badge bp">استكشف ←</span>
+        </div>`).join('')}
+    </div>
+    <div>
+      <div class="sec-t">🏆 ${is?'Top Students Leaderboard':'لوحة الشرف والمتصدرين'}</div>
+      <div class="card" style="padding:0.5rem;margin-bottom:1.25rem;">
+        ${[...STUDENTS,{id:99,name:APP.name||'أنت',pts:APP.pts,last:'أنت'}].sort((a,b)=>b.pts-a.pts).slice(0,5).map((s,i)=>`
+          <div class="fr" style="padding:0.65rem;border-bottom:1px solid var(--border);">
+            <span style="width:26px;font-size:1.1rem;">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]||i+1}</span>
+            <div class="sav">${s.name.charAt(0)}</div>
+            <span style="flex:1;font-size:0.85rem;font-weight:700;">${s.name}${s.id===99?' (أنت)':''}</span>
+            <span class="badge ba">${s.pts} ⭐</span>
+          </div>`).join('')}
+      </div>
+      <div class="sec-t">🎯 ${is?'Daily Challenge':'تحدي اليوم الذكي'}</div>
+      <div class="card" style="background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(245,158,11,0.08));border-color:rgba(124,58,237,0.3);">
+        <div class="fr"><span style="font-size:2rem;">🎯</span><div><div class="fw7 sm">${is?'Read 2 lessons and complete their quizzes for +20 bonus pts!':'اقرأ درسين اليوم وأجب على كويزاتهما لتحصل على 20 نقطة إضافية!'}</div><div class="pb" style="margin-top:6px;width:180px;"><div class="pf" style="width:${Math.min((Object.keys(APP.readDone).length/2)*100,100)}%;"></div></div></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getAllSubjects(){
+  const base = SUBJECTS.filter(s=>s.id!=='lang2');
+  const l2 = {id:'lang2',ar:LANG2_NAMES[APP.lang2]||'اللغة الثانية',en:LANG2_NAMES[APP.lang2]||'2nd Language',icon:'🗣️',color:'#06B6D4'};
+  return [...base, l2];
+}
+
+function getLessonsForSubj(id){
+  if(id==='lang2') return LESSONS.lang2?.[APP.lang2]||[];
+  return LESSONS[id]||[];
+}
+
+// ====================================================
+// SUBJECTS & LESSON EXPLORER
+// ====================================================
+function renderSubjects(){
+  const is = APP.lang==='en';
+  return `
+  <div class="subj-grid" id="subj-grid">
+    ${getAllSubjects().map(s=>`
+      <div class="subj-card${APP.currentSubj===s.id?' on':''}" onclick="openSubject('${s.id}')">
+        <div class="si2">${s.icon}</div>
+        <h4>${is?s.en:s.ar}</h4>
+        <p>${getLessonsForSubj(s.id).length} دروس تفاعلية</p>
+      </div>`).join('')}
+  </div>
+  <div id="subj-lessons"></div>`;
+}
+
+function openSubject(id){
+  APP.currentSubj = id;
+  const is = APP.lang==='en';
+  const subj = getAllSubjects().find(s=>s.id===id);
+  const lessons = getLessonsForSubj(id);
+  const c = document.getElementById('content');
+  c.innerHTML = `
+  <button class="btn btn-s btn-sm" onclick="gt('subjects')" style="margin-bottom:1.25rem;">← ${is?'Back to Subjects':'رجوع للمواد'}</button>
+  <div class="fr" style="margin-bottom:1.25rem;"><span style="font-size:2rem;">${subj.icon}</span><div><h2 style="font-size:1.2rem;">${is?subj.en:subj.ar}</h2><p class="sm c-muted">${lessons.length} ${is?'available lessons':'دروس متوفرة بالشرح والأوديو التفاعلي'}</p></div></div>
+  ${lessons.map((l,i)=>`
+    <div class="lesson-row" onclick="openLesson('${id}','${l.id}')">
+      <div class="lnum" style="background:${subj.color}22;color:${subj.color};">${i+1}</div>
+      <div class="li2"><div class="lt">${is?l.en:l.ar}</div><div class="lm">${subj.ar} • شرح مفصل + أوديو عربي تفاعلي + كويز</div></div>
+      <span class="badge ${APP.bestScores[l.id]?'bg':'ba'}">${APP.bestScores[l.id]?'✅ منجز ('+APP.bestScores[l.id]+'/10)':'ابدأ الدرس ←'}</span>
+    </div>`).join('')}`;
+}
+
+// ====================================================
+// LESSON DETAIL (READ, AUDIO, VIDEO, SLIDES, QUIZ)
+// ====================================================
+let slideIdx = 0;
+
+function openLesson(subjId, lessonId){
+  const is = APP.lang==='en' && APP.school==='english';
+  const lessons = getLessonsForSubj(subjId);
+  const lesson = lessons.find(l=>l.id===lessonId);
+  const subj = getAllSubjects().find(s=>s.id===subjId);
+  APP.currentLesson = lesson;
+  APP.currentSubj = subjId;
+  slideIdx = 0;
+  
+  apStop();
+
+  document.getElementById('content').innerHTML = `
+  <button class="btn btn-s btn-sm" onclick="openSubject('${subjId}')" style="margin-bottom:1.25rem;">← ${is?'Back to Subject':'رجوع للمادة'}</button>
+  <div class="fr" style="margin-bottom:1.25rem;"><span style="font-size:1.8rem;">${subj.icon}</span><div><h2 style="font-size:1.1rem;font-weight:700;">${is?lesson.en:lesson.ar}</h2><p class="sm c-muted">${is?subj.en:subj.ar}</p></div></div>
+  <div class="lesson-tabs">
+    <button class="lt-btn on" onclick="showLT('read',this)">📖 ${is?'Read Explanation':'اقرأ الشرح'}</button>
+    <button class="lt-btn" onclick="showLT('listen',this)">🔊 ${is?'Teacher Audio':'شرح الأوديو بالعربي'}</button>
+    <button class="lt-btn" onclick="showLT('slides',this)">📊 ${is?'Visual Summary':'ملخص الشرائح'}</button>
+    <button class="lt-btn" onclick="showLT('quiz',this)">✍️ ${is?'Quiz & Test':'الكويز الفوري'}</button>
+  </div>
+  <div id="lt-read" class="lt-panel">
+    <div class="read-area">${lesson.content}</div>
+    <div class="fr mt1" style="flex-wrap:wrap;gap:0.6rem;">
+      <button class="btn btn-p btn-sm" id="read-btn" onclick="markRead('${lessonId}')" ${APP.readDone[lessonId]?'disabled':''}>
+        ${APP.readDone[lessonId]?'✅ تم تسجيل قراءة الدرس':'📖 أنهيت القراءة المتأنية (+5 نقاط)'}
+      </button>
+    </div>
+  </div>
+  <div id="lt-listen" class="lt-panel" style="display:none;">${renderAudioSection(lesson,is)}</div>
+  <div id="lt-slides" class="lt-panel" style="display:none;"><div id="slides-container">${buildSlide(lesson,0,is)}</div></div>
+  <div id="lt-quiz" class="lt-panel" style="display:none;"><div id="quiz-container">${renderQuizStart(lesson,is)}</div></div>`;
+}
+
+function showLT(tab,btn){
+  document.querySelectorAll('.lt-panel').forEach(p=>p.style.display='none');
+  document.querySelectorAll('.lt-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('lt-'+tab).style.display='';
+  btn.classList.add('on');
+}
+
+function markRead(id){
+  if(!APP.readDone[id]){
+    APP.readDone[id] = true;
+    addPts(5,'read');
+    saveState();
+    const b = document.getElementById('read-btn');
+    if(b){ b.textContent = '✅ تمت القراءة وحفظ النقاط'; b.disabled = true; }
+    toast('📖 أحسنت! قرأت الدرس بتركيز (+5 نقاط ⭐)');
+  }
+}
+
+// ====================================================
+// ADVANCED ARABIC AUDIO TEACHER
+// ====================================================
+let AP = {
+  lessonId: null,
+  isEn: false,
+  playing: false,
+  paused: false,
+  secs: 0,
+  totalSecs: 240,
+  timer: null,
+  speed: 1.0,
+  voiceType: 'female',
+  volume: 1.0,
+  chunks: [],
+  chunkIdx: 0
+};
+
+function renderAudioSection(lesson, is){
+  return `
+  <div class="ap">
+    <div class="ap-top">
+      <button class="ap-play" id="ap-btn" onclick="apToggle('${lesson.id}', 0)">▶</button>
+      <div class="ap-info">
+        <div class="ap-title">🎙️ شرح المعلم الصوتي: ${lesson.ar}</div>
+        <div class="ap-sub" id="ap-status">شرح صوتي بالعربي مع نطق المصطلحات الإنجليزية بلغتها. اضغط تشغيل للبدء.</div>
+      </div>
+      <button class="btn btn-s btn-sm" onclick="apReset()" title="إعادة من البداية">🔄 إعادة</button>
+      <button class="btn btn-s btn-sm" onclick="apStop()" title="إيقاف كلي">⏹ إيقاف</button>
+    </div>
+    
+    <div class="ap-bar" onclick="apSeekClick(event)"><div class="ap-fill" id="ap-fill"></div></div>
+    <div class="ap-time"><span id="ap-cur">0:00</span><span id="ap-total">4:00</span></div>
+    
+    <div class="ap-controls-row">
+      <div class="speed-sel">
+        <span class="sm c-muted">السرعة:</span>
+        <button class="ctl-btn ${AP.speed===0.75?'on':''}" onclick="setSpeed(0.75)">0.75x</button>
+        <button class="ctl-btn ${AP.speed===1.0?'on':''}" onclick="setSpeed(1.0)">1x</button>
+        <button class="ctl-btn ${AP.speed===1.25?'on':''}" onclick="setSpeed(1.25)">1.25x</button>
+        <button class="ctl-btn ${AP.speed===1.5?'on':''}" onclick="setSpeed(1.5)">1.5x</button>
+      </div>
+      <div class="voice-sel">
+        <span class="sm c-muted">صوت الشرح:</span>
+        <button class="ctl-btn ${AP.voiceType==='female'?'on':''}" id="v-f" onclick="setAudioVoice('female')">👩 معلمة</button>
+        <button class="ctl-btn ${AP.voiceType==='male'?'on':''}" id="v-m" onclick="setAudioVoice('male')">👨 معلم</button>
+      </div>
+      <div class="vol-sel">
+        <span class="sm c-muted">الصوت:</span>
+        <input type="range" min="0" max="1" step="0.1" value="1" onchange="setVolume(this.value)" style="width:70px;accent-color:var(--p);">
+      </div>
+    </div>
+  </div>
+  <div id="ap-msg" style="display:none;" class="card mt1" style="background:rgba(16,185,129,0.15);">✅ استمعت لشرح الدرس كاملاً! +5 نقاط ⭐</div>
+  <div class="card mt1" style="background:rgba(124,58,237,0.06);">
+    <p class="sm c-muted">💡 <strong>طريقة الشرح الصوتي:</strong> الشرح الأساسي يتم باللغة العربية مع ذكر المصطلحات الهامة بلغتها الأصلية لتثبيت الفهم والاستيعاب.</p>
+  </div>`;
+}
+
+function setSpeed(sp){
+  AP.speed = Math.min(1.5, Math.max(0.75, sp));
+  document.querySelectorAll('.speed-sel .ctl-btn').forEach(b=>{
+    b.classList.toggle('on', b.textContent === (sp + 'x'));
+  });
+  if(AP.playing && !AP.paused){
+    speechSynthesis.cancel();
+    speakCurrentChunk();
+  }
+}
+
+function setAudioVoice(vt){
+  AP.voiceType = vt;
+  document.getElementById('v-f')?.classList.toggle('on', vt==='female');
+  document.getElementById('v-m')?.classList.toggle('on', vt==='male');
+  if(AP.playing && !AP.paused){
+    speechSynthesis.cancel();
+    speakCurrentChunk();
+  }
+}
+
+function setVolume(v){
+  AP.volume = parseFloat(v);
+}
+
+function apToggle(lessonId, isEnInt){
+  if(!('speechSynthesis' in window)){
+    toast('⚠️ المتصفح الحالي لا يدعم محرك نطق الصوت');
+    return;
+  }
+  const btn = document.getElementById('ap-btn');
+
+  if(AP.lessonId === lessonId && AP.paused){
+    AP.paused = false;
+    AP.playing = true;
+    if(btn) btn.textContent = '⏸';
+    updateApStatus('جاري استكمال الشرح الصوتي...');
+    AP.timer = setInterval(apTick, 1000);
+    speakCurrentChunk();
+    return;
+  }
+
+  if(AP.lessonId === lessonId && AP.playing){
+    AP.paused = true;
+    AP.playing = false;
+    if(btn) btn.textContent = '▶';
+    updateApStatus('متوقف مؤقتاً — اضغط للاستكمال');
+    clearInterval(AP.timer);
+    speechSynthesis.cancel();
+    return;
+  }
+
+  apStop();
+  AP.lessonId = lessonId;
+  AP.isEn = false;
+  AP.playing = true;
+  AP.paused = false;
+  AP.secs = 0;
+  AP.chunkIdx = 0;
+
+  const lesson = APP.currentLesson;
+  const scriptText = (lesson && lesson.audioTeacherScript) ? lesson.audioTeacherScript : (lesson ? lesson.content.replace(/<[^>]+>/g,' ') : '');
+  
+  AP.chunks = scriptText.match(/[^.!?؟\n]+[.!?؟\n]+/g) || [scriptText];
+  AP.totalSecs = Math.max(90, Math.min(300, Math.floor(scriptText.length / 5)));
+  const totEl = document.getElementById('ap-total');
+  if(totEl) totEl.textContent = fmtTime(AP.totalSecs);
+
+  if(btn) btn.textContent = '⏸';
+  updateApStatus('جاري تشغيل شرح المعلم بالعربي...');
+  AP.timer = setInterval(apTick, 1000);
+  speakCurrentChunk();
+}
+
+function speakCurrentChunk(){
+  if(!AP.playing || AP.paused) return;
+  if(AP.chunkIdx >= AP.chunks.length){
+    apFinish();
+    return;
+  }
+
+  speechSynthesis.cancel();
+  const text = AP.chunks[AP.chunkIdx].trim();
+  if(!text){
+    AP.chunkIdx++;
+    speakCurrentChunk();
+    return;
+  }
+
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.rate = AP.speed;
+  utt.volume = AP.volume;
+  utt.pitch = AP.voiceType === 'female' ? 1.1 : 0.95;
+  utt.lang = 'ar-SA';
+
+  const voices = speechSynthesis.getVoices();
+  const arVoices = voices.filter(v => v.lang.startsWith('ar'));
+  if(arVoices.length > 0){
+    utt.voice = arVoices[0];
+  }
+
+  utt.onend = () => {
+    if(AP.playing && !AP.paused){
+      AP.chunkIdx++;
+      speakCurrentChunk();
+    }
+  };
+
+  utt.onerror = (e) => {
+    if(e.error !== 'interrupted' && AP.playing && !AP.paused){
+      AP.chunkIdx++;
+      speakCurrentChunk();
+    }
+  };
+
+  speechSynthesis.speak(utt);
+}
+
+function apTick(){
+  AP.secs = Math.min(AP.secs + 1, AP.totalSecs);
+  const fill = document.getElementById('ap-fill');
+  const cur = document.getElementById('ap-cur');
+  if(fill) fill.style.width = (AP.secs / AP.totalSecs * 100) + '%';
+  if(cur) cur.textContent = fmtTime(AP.secs);
+  if(AP.secs >= AP.totalSecs){
+    apFinish();
+  }
+}
+
+function apFinish(){
+  clearInterval(AP.timer);
+  AP.playing = false;
+  AP.paused = false;
+  speechSynthesis.cancel();
+  const btn = document.getElementById('ap-btn');
+  if(btn) btn.textContent = '▶';
+  updateApStatus('✅ اكتمل شرح الدرس بنجاح!');
+  if(AP.lessonId && !APP.audioDone[AP.lessonId]){
+    APP.audioDone[AP.lessonId] = true;
+    addPts(5,'audio');
+    saveState();
+    const msg = document.getElementById('ap-msg');
+    if(msg) msg.style.display = '';
+    toast('🔊 استمعت لشرح الدرس! +5 نقاط ⭐');
+  }
+}
+
+function apStop(){
+  clearInterval(AP.timer);
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  AP.playing = false;
+  AP.paused = false;
+  AP.secs = 0;
+  AP.chunkIdx = 0;
+  AP.lessonId = null;
+  const btn = document.getElementById('ap-btn');
+  if(btn) btn.textContent = '▶';
+  const fill = document.getElementById('ap-fill');
+  if(fill) fill.style.width = '0%';
+  const cur = document.getElementById('ap-cur');
+  if(cur) cur.textContent = '0:00';
+  updateApStatus('تم الإيقاف — اضغط تشغيل للبدء');
+}
+
+function apReset(){
+  apStop();
+  if(APP.currentLesson){
+    apToggle(APP.currentLesson.id, 0);
+  }
+}
+
+function apSeekClick(e){
+  const bar = e.currentTarget;
+  const ratio = Math.max(0, Math.min(1, e.offsetX / bar.offsetWidth));
+  AP.secs = Math.floor(ratio * AP.totalSecs);
+  AP.chunkIdx = Math.floor(ratio * (AP.chunks.length || 1));
+  const fill = document.getElementById('ap-fill');
+  if(fill) fill.style.width = (ratio * 100) + '%';
+  const cur = document.getElementById('ap-cur');
+  if(cur) cur.textContent = fmtTime(AP.secs);
+  if(AP.playing && !AP.paused){
+    speechSynthesis.cancel();
+    speakCurrentChunk();
+  }
+}
+
+function updateApStatus(txt){
+  const el = document.getElementById('ap-status');
+  if(el) el.textContent = txt;
+}
+
+function fmtTime(s){
+  const m = Math.floor(s/60);
+  const sec = Math.floor(s%60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+// ====================================================
+// VIDEO LESSON SECTION (REAL EMBEDDED VIDEOS)
+// ====================================================
+// ====================================================
+// SLIDES
+// ====================================================
+function buildSlide(lesson, idx, is){
+  const slides = lesson.slides;
+  if(!slides || !slides.length) return '<p class="c-muted">لا توجد شرائح متوفرة لهذا الدرس</p>';
+  const s = slides[idx];
+  return `
+  <div class="slide-c">
+    <div class="slide-icon">${s.icon}</div>
+    <h2>${is?(s.title[1]||s.title[0]):s.title[0]}</h2>
+    <p>${is?(s.txt[1]||s.txt[0]):s.txt[0]}</p>
+    <div class="slide-pts-list">${s.pts.map(p=>`<div class="spt">${p}</div>`).join('')}</div>
+  </div>
+  <div class="slide-nav" style="margin-top:0.85rem;">
+    <button class="btn btn-s btn-sm" onclick="navSlide(-1,${is?1:0},'${lesson.id}')">→ ${is?'Previous':'السابق'}</button>
+    <div>
+      <div class="slide-dots" style="justify-content:center;">${slides.map((_,i)=>`<div class="dot${i===idx?' on':''}" onclick="goSlide(${i},${is?1:0},'${lesson.id}')"></div>`).join('')}</div>
+      <p class="sm c-muted" style="text-align:center;margin-top:4px;">${idx+1} / ${slides.length}</p>
+    </div>
+    <button class="btn btn-p btn-sm" onclick="navSlide(1,${is?1:0},'${lesson.id}')">${is?'Next':'التالي'} ←</button>
+  </div>
+  ${idx===slides.length-1&&!APP.slidesDone[lesson.id]?`<div class="card mt1" style="background:var(--pl);"><span style="color:var(--p);font-weight:700;">📊 أكملت استعراض الملخص البصري! +5 نقاط ⭐</span></div>`:''}`;
+}
+
+function navSlide(dir, isEnInt, lessonId){
+  const is = isEnInt===1;
+  const lesson = APP.currentLesson;
+  if(!lesson) return;
+  const total = lesson.slides.length;
+  slideIdx = Math.max(0, Math.min(total-1, slideIdx+dir));
+  document.getElementById('slides-container').innerHTML = buildSlide(lesson, slideIdx, is);
+  if(slideIdx === total-1 && !APP.slidesDone[lessonId]){
+    APP.slidesDone[lessonId] = true;
+    addPts(5, 'slides');
+    saveState();
+    toast('📊 أتممت مراجعة الشرائح! +5 نقاط ⭐');
+  }
+}
+
+function goSlide(i, isEnInt, lessonId){
+  slideIdx = i;
+  document.getElementById('slides-container').innerHTML = buildSlide(APP.currentLesson, slideIdx, isEnInt===1);
+}
+
+// ====================================================
+// QUIZ ENGINE
+// ====================================================
+let qState = {q:0, score:0, ans:[], lesson:null, isEn:false};
+
+function renderQuizStart(lesson, is){
+  return `
+  <div style="text-align:center;padding:2.5rem 1rem;">
+    <div style="font-size:3.5rem;margin-bottom:0.85rem;">✍️</div>
+    <div class="fw7" style="font-size:1.3rem;margin-bottom:0.4rem;">${is?'Lesson Mastery Quiz':'كويز قياس الاستيعاب للدرس'}</div>
+    <p class="sm c-muted" style="margin-bottom:1.5rem;">${is?'Answer questions, read explanations, and earn up to 10 points!':'أجب عن الأسئلة، راجع تفسير الإجابات، واجمع حتى 10 نقاط ⭐'}</p>
+    <button class="btn btn-p" style="width:auto;padding:0.75rem 2.2rem;" onclick="startQuiz(${is?1:0})">ابدأ الكويز الآن ←</button>
+  </div>`;
+}
+
+function startQuiz(isEnInt){
+  qState = {q:0, score:0, ans:[], lesson:APP.currentLesson, isEn:isEnInt===1};
+  showQ(isEnInt);
+}
+
+function showQ(isEnInt){
+  const is = isEnInt===1;
+  const q = qState.lesson.quiz[qState.q];
+  const total = qState.lesson.quiz.length;
+  document.getElementById('quiz-container').innerHTML = `
+  <div class="fr" style="justify-content:space-between;margin-bottom:0.85rem;">
+    <span class="sm c-muted">${is?'Question':'السؤال'} ${qState.q+1} / ${total}</span>
+    <span style="color:var(--a);font-weight:700;">✅ الإجابات الصحيحة: ${qState.score}</span>
+  </div>
+  <div class="qpb"><div class="qpf" style="width:${((qState.q)/total)*100}%;"></div></div>
+  <div class="fw7" style="font-size:1.05rem;margin-bottom:1.2rem;line-height:1.6;">${q.q}</div>
+  <div id="q-opts">${q.opts.map((o,i)=>`<button class="qopt" onclick="ansQ(${i},${isEnInt})">${o}</button>`).join('')}</div>
+  <div class="explain-box" id="q-exp"></div>
+  <div id="q-next" style="display:none;text-align:center;margin-top:0.85rem;"></div>`;
+}
+
+function ansQ(idx, isEnInt){
+  const is = isEnInt===1;
+  const q = qState.lesson.quiz[qState.q];
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.add('disabled'));
+  document.querySelectorAll('.qopt')[q.ans].classList.add('correct');
+  if(idx !== q.ans){
+    document.querySelectorAll('.qopt')[idx].classList.add('wrong');
+  } else {
+    qState.score++;
+  }
+  qState.ans.push({correct: idx===q.ans, q: q.q, ua: q.opts[idx], ca: q.opts[q.ans], exp: q.exp});
+  
+  const exp = document.getElementById('q-exp');
+  exp.innerHTML = `
+    <strong style="color:${idx===q.ans?'var(--a2)':'var(--a3)'};font-size:0.95rem;">${idx===q.ans?'✅ إجابة صحيحة وممتازة!':'❌ إجابة غير دقيقة'}</strong><br>
+    <div style="margin-top:4px;">${q.exp}</div>
+    <button class="btn btn-s btn-sm" style="margin-top:8px;" onclick="speakTxt('${q.exp.replace(/'/g,"\\'")}',${isEnInt})">🔊 استمع للتفسير</button>`;
+  exp.classList.add('on');
+  
+  const nxt = document.getElementById('q-next');
+  nxt.style.display = '';
+  nxt.innerHTML = `<button class="btn btn-p btn-sm" onclick="${qState.q < qState.lesson.quiz.length-1 ? `nextQ(${isEnInt})` : `showResult(${isEnInt})`}">${qState.q < qState.lesson.quiz.length-1 ? (is?'Next Question →':'السؤال التالي ←') : (is?'View Final Score':'عرض النتيجة والتقرير')}</button>`;
+}
+
+function nextQ(isEnInt){
+  qState.q++;
+  showQ(isEnInt);
+}
+
+function showResult(isEnInt){
+  const is = isEnInt===1;
+  const s = qState.score, t = qState.lesson.quiz.length;
+  const pts = Math.round((s/t)*10);
+  const prev = APP.bestScores[qState.lesson.id] || 0;
+  if(pts > prev){
+    APP.bestScores[qState.lesson.id] = pts;
+    addPts(pts - prev, 'quiz');
+    saveState();
+  }
+  const color = s/t===1 ? 'var(--a2)' : s/t>=0.6 ? 'var(--a)' : 'var(--a3)';
+  const wrong = qState.ans.filter(a=>!a.correct);
+
+  document.getElementById('quiz-container').innerHTML = `
+  <div style="text-align:center;padding:1.5rem 0.5rem;">
+    <div style="width:110px;height:110px;border-radius:50%;border:5px solid ${color};margin:0 auto 1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--s1);">
+      <span style="font-size:2rem;font-weight:900;color:${color};">${s}</span>
+      <span class="sm c-muted">من ${t}</span>
+    </div>
+    <div class="fw7" style="font-size:1.3rem;margin-bottom:0.4rem;">${s===t?'🏆 درجة كاملة ومستوى استثنائي!':s/t>=0.6?'👍 أداء جيد جداً!':'💪 تحتاج لمراجعة سريعة للدرس!'}</div>
+    <p class="sm c-muted" style="margin-bottom:1.25rem;">حصلت على ${pts} من 10 نقاط في هذا الكويز</p>
+    <div class="card" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);margin-bottom:1.25rem;">
+      <span style="color:var(--a);font-weight:700;">⭐ +${pts} نقطة مضافة لرصيدك!</span>
+    </div>
+    ${wrong.length ? `
+    <div style="text-align:right;">
+      <div class="fw7 sm" style="color:var(--a3);margin-bottom:0.6rem;">❌ مراجعة وتصحيح الأسئلة الخاطئة:</div>
+      ${wrong.map(a=>`
+        <div class="card" style="margin-bottom:0.5rem;padding:0.85rem;">
+          <div class="sm fw7" style="margin-bottom:4px;">${a.q}</div>
+          <div class="sm" style="color:var(--a3);">إجابتك: ${a.ua}</div>
+          <div class="sm" style="color:var(--a2);">الإجابة الصحيحة: ${a.ca}</div>
+          <div class="sm c-muted" style="margin-top:4px;">💡 التفسير: ${a.exp}</div>
+        </div>`).join('')}
+    </div>`: ''}
+    <div class="fr" style="justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-top:1.25rem;">
+      <button class="btn btn-p btn-sm" onclick="startQuiz(${isEnInt})">🔄 إعادة الكويز</button>
+      <button class="btn btn-s btn-sm" onclick="openSubject('${APP.currentSubj}')">← العودة للدروس</button>
+    </div>
+  </div>`;
+}
+
+function speakTxt(text, isEnInt){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = 1.0;
+  speechSynthesis.speak(u);
+}
+
+// ====================================================
+// TEACHER EXAMS & STUDENT EXAMS DASHBOARD
+// ====================================================
+function renderTExamsDashboard(){
+  return `
+  <div class="fr" style="justify-content:space-between;margin-bottom:1.25rem;">
+    <div class="sec-t" style="margin:0;">📝 إدارة امتحانات المعلم</div>
+    <button class="btn btn-p btn-sm" onclick="openCreateExamModal()">+ إنشاء امتحان جديد</button>
+  </div>
+  ${APP.teacherExams.map(ex=>`
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="fr" style="justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div class="fw7" style="font-size:1.05rem;">${ex.title}</div>
+          <div class="sm c-muted">المادة: ${getSubjectName(ex.subject)} • المدة: ${ex.duration} دقيقة • عدد الأسئلة: ${ex.questions.length}</div>
+          <div class="sm" style="color:var(--a);margin-top:4px;">⏰ البدء: ${ex.startTime.replace('T',' ')} | الانتهاء: ${ex.endTime.replace('T',' ')}</div>
+        </div>
+        <div class="fr" style="gap:0.4rem;">
+          <span class="badge ${ex.active?'bg':'br'}">${ex.active?'نشط':'معطل'}</span>
+          <button class="btn btn-s btn-sm" onclick="toggleExamStatus(${ex.id})">${ex.active?'تعطيل':'تفعيل'}</button>
+          <button class="btn btn-d btn-sm" onclick="deleteTeacherExam(${ex.id})">حذف</button>
+        </div>
+      </div>
+      <div class="sep" style="margin:0.75rem 0;"></div>
+      <div class="fw7 sm">📊 نتائج الطلاب (${ex.submissions.length} طالب):</div>
+      <div style="margin-top:0.4rem;">
+        ${ex.submissions.length ? ex.submissions.map(sub=>`
+          <span class="badge bb" style="margin-left:5px;">${sub.student}: ${sub.score}/${sub.total}</span>
+        `).join('') : '<span class="sm c-muted">لم يتقدم أي طالب للامتحان بعد</span>'}
+      </div>
+    </div>
+  `).join('')}`;
+}
+
+function renderStudentExams(){
+  const now = new Date();
+  return `
+  <div class="sec-t">📝 امتحانات المعلم المقررة</div>
+  <p class="sm c-muted" style="margin-bottom:1.25rem;">الامتحانات التي أعدها المعلم. يرجى الالتزام بمواعيد البدء والانتهاء المحددة.</p>
+  ${APP.teacherExams.length ? APP.teacherExams.map(ex=>{
+    const st = new Date(ex.startTime);
+    const et = new Date(ex.endTime);
+    const isOpen = now >= st && now <= et && ex.active;
+    const isCompleted = APP.studentExamScores[ex.id] !== undefined;
+    
+    let statusBadge = '<span class="badge bb">⏰ لم يبدأ بعد</span>';
+    if(isCompleted) statusBadge = `<span class="badge bg">✅ تم إنجازه (${APP.studentExamScores[ex.id]}/${ex.questions.length})</span>`;
+    else if(now > et) statusBadge = '<span class="badge br">⚠️ انتهى الموعد</span>';
+    else if(isOpen) statusBadge = '<span class="badge ba">🟢 متاح الآن للحل</span>';
+
+    return `
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="fr" style="justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div class="fw7" style="font-size:1.05rem;">${ex.title}</div>
+          <div class="sm c-muted">المادة: ${getSubjectName(ex.subject)} • زمن الامتحان: ${ex.duration} دقيقة</div>
+          <div class="sm" style="color:var(--a);margin-top:4px;">البداية: ${ex.startTime.replace('T',' ')} | النهاية: ${ex.endTime.replace('T',' ')}</div>
+        </div>
+        <div>
+          ${statusBadge}
+          ${isOpen && !isCompleted ? `<button class="btn btn-p btn-sm" style="margin-right:8px;" onclick="takeStudentExam(${ex.id})">دخول الامتحان ←</button>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('') : '<p class="sm c-muted">لا توجد امتحانات منشورة حالياً من قبل المعلم</p>'}`;
+}
+
+function getSubjectName(id){
+  return getAllSubjects().find(s=>s.id===id)?.ar || id;
+}
+
+let activeTakingExam = null;
+let takingExamState = {q:0, score:0, timer:null, remainingSec:0};
+
+function takeStudentExam(examId){
+  const ex = APP.teacherExams.find(e=>e.id===examId);
+  if(!ex) return;
+  activeTakingExam = ex;
+  takingExamState = {
+    q: 0,
+    score: 0,
+    remainingSec: ex.duration * 60,
+    timer: setInterval(examTimerTick, 1000)
+  };
+  showStudentExamQuestion();
+}
+
+function examTimerTick(){
+  takingExamState.remainingSec--;
+  const lbl = document.getElementById('stu-ex-timer');
+  if(lbl) lbl.textContent = fmtTime(takingExamState.remainingSec);
+  if(takingExamState.remainingSec <= 0){
+    clearInterval(takingExamState.timer);
+    finishStudentExam();
+  }
+}
+
+function showStudentExamQuestion(){
+  const ex = activeTakingExam;
+  const q = ex.questions[takingExamState.q];
+  const t = ex.questions.length;
+  document.getElementById('content').innerHTML = `
+  <div class="fr" style="justify-content:space-between;margin-bottom:0.85rem;">
+    <div><span class="fw7">${ex.title}</span> • <span class="sm c-muted">السؤال ${takingExamState.q+1} من ${t}</span></div>
+    <div style="background:var(--s2);padding:4px 10px;border-radius:8px;font-family:monospace;color:var(--a);" id="stu-ex-timer">${fmtTime(takingExamState.remainingSec)}</div>
+  </div>
+  <div class="qpb"><div class="qpf" style="width:${((takingExamState.q)/t)*100}%;"></div></div>
+  <div class="fw7" style="font-size:1.05rem;margin:1rem 0;">${q.q}</div>
+  <div>
+    ${q.opts.map((opt,i)=>`
+      <button class="qopt" onclick="ansStudentExamQ(${i})">${opt}</button>
+    `).join('')}
+  </div>`;
+}
+
+function ansStudentExamQ(idx){
+  const ex = activeTakingExam;
+  const q = ex.questions[takingExamState.q];
+  if(idx === q.ans) takingExamState.score++;
+  takingExamState.q++;
+  if(takingExamState.q < ex.questions.length){
+    showStudentExamQuestion();
+  } else {
+    clearInterval(takingExamState.timer);
+    finishStudentExam();
+  }
+}
+
+function finishStudentExam(){
+  const ex = activeTakingExam;
+  APP.studentExamScores[ex.id] = takingExamState.score;
+  ex.submissions.push({
+    student: APP.name || 'طالب',
+    score: takingExamState.score,
+    total: ex.questions.length
+  });
+  addPts(takingExamState.score * 5, 'exam');
+  saveState();
+  
+  document.getElementById('content').innerHTML = `
+  <div style="text-align:center;padding:2rem 1rem;">
+    <div style="font-size:3rem;margin-bottom:0.5rem;">🎉</div>
+    <div class="fw7" style="font-size:1.3rem;margin-bottom:0.5rem;">تم إنهاء الامتحان وإرسال النتيجة للمعلم!</div>
+    <div class="card" style="max-width:350px;margin:1rem auto;padding:1rem;">
+      <div style="font-size:2rem;font-weight:900;color:var(--a);">${takingExamState.score} / ${ex.questions.length}</div>
+      <div class="sm c-muted">تمت إضافة ${takingExamState.score * 5} نقطة لرصيدك ⭐</div>
+    </div>
+    <button class="btn btn-p" onclick="gt('s-exams')">العودة لقائمة الامتحانات</button>
+  </div>`;
+}
+
+function openCreateExamModal(){
+  document.getElementById('ce-questions').innerHTML = '';
+  addQuestionField();
+  const now = new Date();
+  const tmr = new Date(Date.now() + 86400000);
+  document.getElementById('ce-start').value = now.toISOString().slice(0,16);
+  document.getElementById('ce-end').value = tmr.toISOString().slice(0,16);
+  openModal('create-exam-modal');
+}
+
+function addQuestionField(){
+  const id = Date.now();
+  const container = document.getElementById('ce-questions');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'cq-' + id;
+  div.style.padding = '0.75rem';
+  div.style.marginBottom = '0.5rem';
+  div.innerHTML = `
+    <div class="field"><label>نص السؤال</label><input type="text" class="cq-txt" placeholder="اكتب السؤال..."></div>
+    <div class="field"><label>نوع السؤال</label>
+      <select class="cq-type" onchange="toggleCQType(${id}, this.value)">
+        <option value="mcq">اختيار من متعدد (MCQ)</option>
+        <option value="tf">صح أو خطأ (True / False)</option>
+      </select>
+    </div>
+    <div class="cq-opts-area" id="cq-opts-${id}">
+      <div class="field"><label>الخيارات (افصل بينها بفاصلة ,)</label><input type="text" class="cq-opts" placeholder="خيار 1, خيار 2, خيار 3, خيار 4" value="أ, ب, ج, د"></div>
+      <div class="field"><label>رقم الإجابة الصحيحة (0 للأولى، 1 للثانية...)</label><input type="number" class="cq-ans" value="0" min="0" max="3"></div>
+    </div>`;
+  container.appendChild(div);
+}
+
+function toggleCQType(id, val){
+  const area = document.getElementById('cq-opts-' + id);
+  if(val === 'tf'){
+    area.innerHTML = `
+      <div class="field"><label>الإجابة الصحيحة</label>
+        <select class="cq-ans-tf"><option value="0">صح (True)</option><option value="1">خطأ (False)</option></select>
+      </div>`;
+  } else {
+    area.innerHTML = `
+      <div class="field"><label>الخيارات (افصل بينها بفاصلة ,)</label><input type="text" class="cq-opts" placeholder="خيار 1, خيار 2, خيار 3, خيار 4" value="أ, ب, ج, د"></div>
+      <div class="field"><label>رقم الإجابة الصحيحة (0 للأولى، 1 للثانية...)</label><input type="number" class="cq-ans" value="0" min="0" max="3"></div>`;
+  }
+}
+
+function saveCreatedExam(){
+  const title = document.getElementById('ce-title').value.trim();
+  const subj = document.getElementById('ce-subj').value;
+  const start = document.getElementById('ce-start').value;
+  const end = document.getElementById('ce-end').value;
+  const dur = parseInt(document.getElementById('ce-dur').value) || 30;
+
+  if(!title){ toast('⚠️ اكتب اسم الامتحان'); return; }
+
+  const qCards = document.querySelectorAll('#ce-questions .card');
+  const qs = [];
+  qCards.forEach(c=>{
+    const qtxt = c.querySelector('.cq-txt').value.trim();
+    const type = c.querySelector('.cq-type').value;
+    if(qtxt){
+      if(type === 'tf'){
+        const ans = parseInt(c.querySelector('.cq-ans-tf').value) || 0;
+        qs.push({type:'tf', q: qtxt, opts:['صح (True)','خطأ (False)'], ans: ans, exp:'إجابة نموذجية'});
+      } else {
+        const optsStr = c.querySelector('.cq-opts').value;
+        const opts = optsStr.split(',').map(s=>s.trim()).filter(Boolean);
+        const ans = parseInt(c.querySelector('.cq-ans').value) || 0;
+        qs.push({type:'mcq', q: qtxt, opts: opts.length ? opts : ['أ','ب','ج','د'], ans: Math.min(ans, opts.length-1), exp:'إجابة نموذجية'});
+      }
+    }
+  });
+
+  if(!qs.length){ toast('⚠️ أضف سؤالاً واحداً على الأقل'); return; }
+
+  const newExam = {
+    id: Date.now(),
+    title, subject: subj,
+    startTime: start, endTime: end,
+    duration: dur, active: true,
+    submissions: [],
+    questions: qs
+  };
+
+  APP.teacherExams.push(newExam);
+  saveState();
+  closeModal('create-exam-modal');
+  renderTab('t-exams');
+  toast('✅ تم نشر الامتحان بنجاح للطلاب!');
+}
+
+function toggleExamStatus(id){
+  const ex = APP.teacherExams.find(e=>e.id===id);
+  if(ex){
+    ex.active = !ex.active;
+    saveState();
+    renderTab('t-exams');
+  }
+}
+
+function deleteTeacherExam(id){
+  APP.teacherExams = APP.teacherExams.filter(e=>e.id!==id);
+  saveState();
+  renderTab('t-exams');
+  toast('🗑️ تم حذف الامتحان');
+}
+
+// ====================================================
+// TEACHER ↔ STUDENT MESSAGING (TIME RESTRICTION)
+// ====================================================
+function renderMessagesPage(){
+  const canSend = isMessagingAllowed();
+  return `
+  <div class="sec-t">💬 الرسائل والتواصل التعليمي المباشر</div>
+  <div class="chat-wrap" style="height:calc(100vh - 220px);">
+    <div style="padding:0.75rem 1rem;background:var(--s2);border-bottom:1px solid var(--border);" class="fr">
+      <span style="font-size:1.2rem;">👨‍🏫</span>
+      <div style="flex:1;">
+        <div class="fw7 sm">غرفة التواصل بين المعلم والطلاب</div>
+        <div class="sm c-muted">مواعيد إرسال الرسائل الجديدة: من 8:00 صباحاً حتى 12:00 منتصف الليل</div>
+      </div>
+      <span class="badge ${canSend?'bg':'ba'}">${canSend?'🟢 متاح الآن':'🔒 خارج المواعيد'}</span>
+    </div>
+    
+    <div class="chat-msgs" id="comm-msgs">
+      ${APP.messages.map(m=>`
+        <div class="msg ${m.sender==='student'?'msg-me':'msg-bot'}">
+          <div class="bot-lbl" style="color:${m.sender==='student'?'#fff':'var(--p)'};">${m.name} • <span class="sm c-muted">${m.time}</span></div>
+          <div>${m.text}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    ${canSend ? `
+    <div class="chat-in">
+      <textarea class="chat-ta" id="comm-in" placeholder="اكتب رسالتك للمعلم أو الطالب..." rows="1"></textarea>
+      <button class="chat-send" onclick="sendDirectMessage()">↑</button>
+    </div>` : `
+    <div style="padding:0.85rem;background:rgba(239,68,68,0.1);color:var(--a3);text-align:center;font-size:0.85rem;border-top:1px solid rgba(239,68,68,0.2);">
+      ⚠️ التواصل مع المعلم متاح من الساعة 8:00 صباحاً حتى 12:00 منتصف الليل. (يمكنك قراءة الرسائل السابقة في أي وقت).
+    </div>`}
+  </div>`;
+}
+
+function isMessagingAllowed(){
+  const hr = new Date().getHours();
+  return hr >= 8 && hr < 24;
+}
+
+function sendDirectMessage(){
+  if(!isMessagingAllowed()){
+    toast('⚠️ التواصل متاح فقط من 8:00 ص إلى 12:00 ص');
+    return;
+  }
+  const inp = document.getElementById('comm-in');
+  const txt = inp.value.trim();
+  if(!txt) return;
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+  
+  const msgObj = {
+    id: Date.now(),
+    sender: APP.role === 'teacher' ? 'teacher' : 'student',
+    name: APP.name || (APP.role === 'teacher' ? 'الأستاذ' : 'طالب'),
+    text: txt,
+    time: timeStr,
+    ts: Date.now()
+  };
+
+  APP.messages.push(msgObj);
+  saveState();
+  inp.value = '';
+  
+  const msgsDiv = document.getElementById('comm-msgs');
+  const d = document.createElement('div');
+  d.className = `msg ${msgObj.sender==='student'?'msg-me':'msg-bot'}`;
+  d.innerHTML = `<div class="bot-lbl" style="color:${msgObj.sender==='student'?'#fff':'var(--p)'};">${msgObj.name} • <span class="sm c-muted">${msgObj.time}</span></div><div>${msgObj.text}</div>`;
+  msgsDiv.appendChild(d);
+  msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  toast('✅ تم إرسال الرسالة');
+}
+
+// ====================================================
+// COMPREHENSIVE EXAMS
+// ====================================================
+let examS = {active:false, subject:'', qs:[], q:0, score:0, ans:[]};
+
+function renderExamHome(){
+  const is = APP.lang==='en';
+  return `
+  <div class="sec-t">📋 ${is?'Comprehensive General Exams':'الامتحانات الشاملة القياسية'}</div>
+  <p class="sm c-muted" style="margin-bottom:1.25rem;">${is?'Comprehensive tests covering all Grade 10 curriculum subjects!':'اختبر معلوماتك العامة والشاملة وتدرب على نظام أسئلة الامتحانات النهائية!'}</p>
+  <div class="g2">
+    <div>
+      <div class="sec-t">📚 ${is?'Select Subject Exam':'اختر المادة'}</div>
+      ${Object.entries(EXAM_QS).map(([k,v])=>{
+        const s = SUBJECTS.find(x=>x.id===k);
+        if(!s) return '';
+        return `
+        <div class="exam-cat" onclick="startExam('${k}')">
+          <div class="fr"><span style="font-size:1.5rem;">${s.icon}</span><div style="flex:1;margin-right:0.75rem;"><div class="fw7">${is?s.en:s.ar}</div><div class="sm c-muted">${v.length} ${is?'comprehensive questions':'أسئلة شاملة'}</div></div>
+          <span class="badge bp">ابدأ الامتحان ←</span></div>
+        </div>`;
+      }).join('')}
+      <div class="exam-cat" onclick="startExamAll()">
+        <div class="fr"><span style="font-size:1.5rem;">📋</span><div style="flex:1;margin-right:0.75rem;"><div class="fw7">${is?'All Subjects Combined':'امتحان شامل لكل المواد'}</div><div class="sm c-muted">${Object.values(EXAM_QS).flat().length} أسئلة مجمعة</div></div><span class="badge ba">شامل كامل ←</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-t">📊 ${is?'My Exam Records':'سجل درجاتي في الامتحانات'}</div>
+      ${Object.entries(APP.bestExam).length ? Object.entries(APP.bestExam).map(([k,v])=>{
+        const s = SUBJECTS.find(x=>x.id===k) || {ar:'امتحان مجمع شامل', icon:'📋'};
+        return `<div class="card" style="margin-bottom:0.6rem;"><div class="fr"><span>${s.icon}</span><span style="flex:1;font-size:0.85rem;font-weight:700;margin-right:8px;">${s.ar}</span><span class="badge bg">${v} نقطة ✅</span></div></div>`;
+      }).join('') : `<p class="sm c-muted">لم تخض أي امتحان شامل بعد</p>`}
+    </div>
+  </div>`;
+}
+
+function startExam(subj){
+  examS = {active:true, subject:subj, qs:EXAM_QS[subj]||[], q:0, score:0, ans:[]};
+  showExamQ();
+}
+
+function startExamAll(){
+  const allQ = Object.values(EXAM_QS).flat();
+  examS = {active:true, subject:'all', qs:allQ, q:0, score:0, ans:[]};
+  showExamQ();
+}
+
+function showExamQ(){
+  const q = examS.qs[examS.q];
+  const t = examS.qs.length;
+  document.getElementById('content').innerHTML = `
+  <div class="fr" style="justify-content:space-between;margin-bottom:0.85rem;">
+    <span class="sm c-muted">سؤال ${examS.q+1} من ${t}</span>
+    <span style="color:var(--a);font-weight:700;">✅ الدرجة الحالية: ${examS.score}</span>
+  </div>
+  <div class="qpb"><div class="qpf" style="width:${((examS.q)/t)*100}%;"></div></div>
+  <div class="card" style="margin-bottom:0.85rem;padding:0.75rem;background:var(--pl);">
+    <span class="sm" style="color:var(--p);font-weight:700;">📋 الامتحان الشامل</span>
+  </div>
+  <div class="fw7" style="font-size:1.05rem;margin-bottom:1.2rem;">${q.q}</div>
+  <div id="eq-opts">${q.opts.map((o,i)=>`<button class="qopt" onclick="ansExamQ(${i})">${o}</button>`).join('')}</div>
+  <div class="explain-box" id="eq-exp"></div>
+  <div id="eq-next" style="display:none;text-align:center;margin-top:0.85rem;"></div>`;
+}
+
+function ansExamQ(idx){
+  const q = examS.qs[examS.q];
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.add('disabled'));
+  document.querySelectorAll('.qopt')[q.ans].classList.add('correct');
+  if(idx !== q.ans) document.querySelectorAll('.qopt')[idx].classList.add('wrong');
+  else examS.score++;
+  
+  examS.ans.push({correct:idx===q.ans, q:q.q, ua:q.opts[idx], ca:q.opts[q.ans], exp:q.exp});
+  const exp = document.getElementById('eq-exp');
+  exp.innerHTML = `<strong style="color:${idx===q.ans?'var(--a2)':'var(--a3)'};">${idx===q.ans?'✅ إجابة ممتازة!':'❌ إجابة خاطئة'}</strong><br>${q.exp}`;
+  exp.classList.add('on');
+  
+  const nxt = document.getElementById('eq-next');
+  nxt.style.display = '';
+  nxt.innerHTML = `<button class="btn btn-p btn-sm" onclick="${examS.q < examS.qs.length-1 ? 'nextExamQ()' : 'showExamResult()'}">السؤال التالي ←</button>`;
+}
+
+function nextExamQ(){
+  examS.q++;
+  showExamQ();
+}
+
+function showExamResult(){
+  const s = examS.score, t = examS.qs.length;
+  const pts = Math.round((s/t)*25);
+  APP.bestExam[examS.subject] = Math.max(APP.bestExam[examS.subject]||0, pts);
+  addPts(pts, 'exam');
+  saveState();
+
+  const color = s/t===1 ? 'var(--a2)' : s/t>=0.6 ? 'var(--a)' : 'var(--a3)';
+  document.getElementById('content').innerHTML = `
+  <div style="text-align:center;padding:2rem 1rem;">
+    <div style="width:110px;height:110px;border-radius:50%;border:6px solid ${color};margin:0 auto 1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--s1);">
+      <span style="font-size:2rem;font-weight:900;color:${color};">${s}</span>
+      <span class="sm c-muted">من ${t}</span>
+    </div>
+    <div class="fw7" style="font-size:1.3rem;margin-bottom:0.5rem;">${s===t?'🏆 ممتاز جداً! أداء متفوق':s/t>=0.6?'🎉 أداء رائع وناجح!':'💪 راجع الشرح وحاول مجدداً!'}</div>
+    <p class="sm c-muted" style="margin-bottom:1.25rem;">حصلت على ${pts} نقطة إضافية في سجلك!</p>
+    <div class="card" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);margin-bottom:1.5rem;">
+      <span style="color:var(--a);font-weight:700;">⭐ +${pts} نقطة!</span>
+    </div>
+    <div class="fr" style="justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+      <button class="btn btn-p btn-sm" onclick="startExam('${examS.subject}')">🔄 إعادة الاختبار</button>
+      <button class="btn btn-s btn-sm" onclick="gt('exam')">← قائمة الامتحانات</button>
+    </div>
+  </div>`;
+}
+
+// ====================================================
+// ROBUST ACADEMIC AI ASSISTANT
+// ====================================================
+function renderAI(){
+  return `
+  <div class="chat-wrap">
+    <div class="fr" style="padding:0.6rem 1rem;border-bottom:1px solid var(--border);background:var(--s2);gap:0.5rem;">
+      <span class="sm c-muted" style="flex:1;">🔊 المساعد بيقرأ إجابته بصوته بالعربي تلقائياً</span>
+      <button class="ctl-btn ${APP.aiVoiceOn!==false?'on':''}" id="ai-voice-btn" onclick="toggleAiVoice()">${APP.aiVoiceOn!==false?'🔊 الصوت شغال':'🔇 الصوت متوقف'}</button>
+    </div>
+    <div style="padding:0.5rem 1rem;display:flex;gap:0.5rem;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--s2);">
+      ${[
+        'مش فاهم يعني إيه Transpiration',
+        'اشرحلي خطوات ضرب المصفوفات',
+        'ما هي شريعة حمورابي وأهميتها؟',
+        'مقارنة بين الشرايين والأوردة',
+        'كيف أفرق بين المضارع البسيط والماضي؟'
+      ].map(q=>`<button class="qq" onclick="quickAsk('${q.replace(/'/g,"\\'")}')">${q}</button>`).join('')}
+    </div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="msg msg-bot">
+        <div class="bot-lbl">🤖 المساعد التعليمي الذكي (Learnify AI)</div>
+        أهلاً بك يا بطل! أنا معلمك الذكي، تقدر تسألني أي سؤال في أي مادة أو موضوع وهجاوبك فوراً وهقرألك الإجابة بصوتي كمان!
+      </div>
+    </div>
+    <div class="chat-in">
+      <textarea class="chat-ta" id="chat-in" placeholder="اسأل المساعد الذكي عن أي حاجة..." onkeydown="chatKey(event)" rows="1"></textarea>
+      <button class="chat-send" onclick="sendMsg()">↑</button>
+    </div>
+  </div>`;
+}
+
+function initChat(){
+  APP.chatHistory = [];
+  if(APP.aiVoiceOn===undefined) APP.aiVoiceOn = true;
+}
+
+function toggleAiVoice(){
+  APP.aiVoiceOn = !APP.aiVoiceOn;
+  if(!APP.aiVoiceOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+  const b = document.getElementById('ai-voice-btn');
+  if(b){ b.textContent = APP.aiVoiceOn?'🔊 الصوت شغال':'🔇 الصوت متوقف'; b.classList.toggle('on', APP.aiVoiceOn); }
+}
+
+// يقرأ رد المساعد بصوت عربي فور وصوله
+function speakAiReply(text){
+  if(APP.aiVoiceOn===false) return;
+  if(!('speechSynthesis' in window)) return;
+  const clean = text.replace(/[*#_`]/g,'').replace(/\n+/g,'. ');
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(clean);
+  utt.lang = 'ar-SA';
+  utt.rate = 1.0;
+  utt.pitch = 1.05;
+  const voices = speechSynthesis.getVoices();
+  const arVoices = voices.filter(v => v.lang.startsWith('ar'));
+  if(arVoices.length > 0) utt.voice = arVoices[0];
+  speechSynthesis.speak(utt);
+}
+
+async function sendMsg(){
+  const inp = document.getElementById('chat-in');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  inp.value = '';
+  addMsg(txt, 'me');
+  APP.chatHistory.push({role:'user', content:txt});
+
+  const msgs = document.getElementById('chat-msgs');
+  const td = document.createElement('div');
+  td.className = 'msg msg-bot';
+  td.id = 'typing';
+  td.innerHTML = `<div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div>`;
+  msgs.appendChild(td);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  let reply;
+  try{
+    reply = await getAIResponseLive(txt);
+  }catch(err){
+    reply = getAIResponseFallback(txt);
+  }
+  document.getElementById('typing')?.remove();
+  APP.chatHistory.push({role:'assistant', content:reply});
+  addMsg(reply, 'bot');
+  speakAiReply(reply);
+}
+
+// استدعاء نموذج AI حقيقي يقدر يجاوب على أي سؤال
+async function getAIResponseLive(prompt){
+  const history = APP.chatHistory.slice(-10).map(m=>({role:m.role, content:m.content}));
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      system: "أنت معلم مصري ذكي اسمه Learnify AI، متخصص في منهج الصف الأول الثانوي المصري بكل مواده (عربي، إنجليزي، رياضيات، علوم، دراسات، فلسفة، لغات). جاوب دايماً بالعربية المصرية البسيطة الواضحة، بأسلوب معلم ودود، وبإجابات مركزة ومنظمة بنقاط لما يكون مناسب. تقدر تجاوب على أي سؤال في أي مادة دراسية أو سؤال عام يسأله الطالب.",
+      messages: [...history, {role:"user", content: prompt}]
+    })
+  });
+  if(!response.ok) throw new Error('API error');
+  const data = await response.json();
+  const textBlock = (data.content || []).find(b=>b.type==='text');
+  if(!textBlock || !textBlock.text) throw new Error('empty response');
+  return textBlock.text;
+}
+
+// رد احتياطي لو تعذر الاتصال بالنموذج (بدون إنترنت مثلاً)
+function getAIResponseFallback(prompt){
+  return getAIResponse(prompt);
+}
+
+function getAIResponse(prompt){
+  const p = prompt.toLowerCase();
+  
+  if(p.includes('transpiration') || p.includes('نتح')){
+    return `💧 **شرح النتح (Transpiration) ببساطة:**
+1. **التعريف:** هو عملية تبخر وفقد الماء في صورة بخار ماء من أوراق النبات عبر فتحات دقيقة تسمى **الثغور (Stomata)**.
+2. **الأهمية والفائدة:**
+   - تلطيف وخفض درجة حرارة النبات في الأيام الحارة.
+   - توليد قوة سحب فيزيائية تسمى **(Transpiration Pull)** تشد عمود الماء من الجذر إلى أعلى عبر أوعية الخشب.
+3. **النظرية المرتبطة:** نظرية التماسك والتلاصق وقوى الشد الناشئة عن النتح (Cohesion-Tension Theory).`;
+  }
+  
+  if(p.includes('مصفوف') || p.includes('matrix')){
+    return `📐 **شرح المصفوفات وتنظيم البيانات:**
+1. **نظم المصفوفة:** يُكتب (عدد الصفوف) × (عدد الأعمدة) = $m \times n$.
+2. **شرط تساوي مصفوفتين:** أن تكونا على نفس النظم، وأن يتساوى كل عنصر مع نظيره في الموضع.
+3. **شرط ضرب مصفوفتين ($A \times B$):** أن يكون عدد **أعمدة** المصفوفة الأولى مساوياً لعدد **صفوف** المصفوفة الثانية.
+4. **مصفوفة الوحدة ($I$):** مصفوفة مربعة قطرية عناصر قطرها الرئيسي $1$ وباقي العناصر أصفار.`;
+  }
+
+  if(p.includes('حمورابي') || p.includes('hammurabi')){
+    return `🏛️ **قوانين الملك حمورابي:**
+- سنّها الملك **حمورابي** سادس ملوك الدولة البابلية القديمة.
+- تشتمل على **282 مادة قانونية** نُقشت على مسلة حجرية صلبة من حجر الديوريت.
+- **أهميتها:** أرست مبادئ المحاسبة والعدالة، وعاقبت على السرقة والرشوة والاعتداء الطبي والإهمال الإنشائي وحفظت حقوق الأفراد.`;
+  }
+
+  if(p.includes('شريان') || p.includes('شرايين') || p.includes('وريد') || p.includes('أوردة') || p.includes('دم')){
+    return `❤️ **المقارنة بين الشرايين والأوردة:**
+- **الشرايين (Arteries):** تنقل الدم المؤكسج من القلب لجميع أجزاء الجسم تحت ضغط مرتفع. جدرانها سميكة ومرنة وخالية من الصمامات الداخلية.
+- **الأوردة (Veins):** تعيد الدم غير المؤكسج من الأنسجة نحو القلب تحت ضغط منخفض. جدرانها رقيقة وتجويفها متسع وبها **صمامات (Valves)** تمنع رجوع الدم للخلف.
+- **ضغط الدم الطبيعي:** $120$ انقباضي (Systolic) / $80$ انبساطي (Diastolic).`;
+  }
+
+  if(p.includes('مضارع') || p.includes('ماضي') || p.includes('present') || p.includes('past') || p.includes('grammar')){
+    return `🌐 **الفرق بين زمن المضارع البسيط والماضي البسيط:**
+1. **Present Simple (المضارع البسيط):**
+   - يستخدم للعادات والحقائق والمواعيد الثابتة.
+   - التكوين: الفعل في المصدر، ونضيف $-s$ مع المفرد ($He, She, It$).
+   - مثال: *Water boils at 100°C.* | *He plays tennis on Fridays.*
+2. **Past Simple (الماضي البسيط):**
+   - يستخدم لأحداث بدأت واكتملت تماماً في وقت محدد في الماضي.
+   - التكوين: التصريف الثاني للفعل بزيادة $-ed$ أو الأفعال الشاذة.
+   - مثال: *We visited Alexandria last summer.*`;
+  }
+
+  if(p.includes('تشبيه') || p.includes('بلاغة')){
+    return `📖 **أركان وأنواع التشبيه في البلاغة:**
+1. **الأركان الأربعة:** المشبه + المشبه به + أداة التشبيه + وجه الشبه.
+2. **التشبيه المفصل:** تُذكر فيه الأركان الأربعة كاملة (*الجندي كالأسد في الشجاعة*).
+3. **التشبيه المجمل:** يُحذف منه وجه الشبه أو الأداة (*الجندي كالأسد*).
+4. **التشبيه البليغ:** تُحذف الأداة ووجه الشبه معاً، ويبقى الطرفان الأساسيان فقط (*العلم نور*).
+5. **سر الجمال:** التشخيص (غير عاقل بعاقل)، أو التجسيم (معنوي بمادي)، أو التوضيح.`;
+  }
+
+  if(p.includes('فلسف') || p.includes('تفكير')){
+    return `💭 **مفهوم وخصائص التفكير الإنساني:**
+- **التعريف:** عملية ذهنية نرسم بها خريطة العمل المؤدي إلى تحقيق هدف ما.
+- **الحالات المثيرة للتفكير:** تنظيم التفكير، تذكر الماضي، التخطيط للمستقبل، وحل المشكلات.
+- **أهم الخصائص:** نشاط عقلي إنساني، إدراك للقوانين العامة، ويتم التعبير عنه في شكل لفظي رمزي (اللغة فكر منطوق والفكر لغة صامتة).`;
+  }
+
+  if(p.includes('خشب') || p.includes('لحاء') || p.includes('xylem') || p.includes('phloem')){
+    return `🔬 **مقارنة نسيج الخشب واللحاء في النبات:**
+- **الخشب (Xylem):** ينقل الماء والأملاح المعدنية من الجذر للأوراق (اتجاه واحد لأعلى). جدرانه مدعومة بمادة اللجنين الصلبة.
+- **اللحاء (Phloem):** ينقل المواد الغذائية والسكريات الناتجة عن البناء الضوئي لجميع أجزاء النبات (في كل الاتجاهات) عبر الأنابيب الغربالية والخلايا المرافقة الغنية بـ ATP.`;
+  }
+
+  return `📚 **إجابة المساعد الذكي:**
+بخصوص سؤالك: "${prompt}"
+1. هذا الموضوع يرتبط مباشرة بمنهج أولى ثانوي، ويقوم على فهم القواعد وتطبيق الأمثلة العملية.
+2. يمكنك مراجعة الدرس المخصص في قسم "الدروس" للاستماع لشرح الأوديو التفاعلي.
+3. إذا كنت تحتاج إلى حل مسألة محددة خطوة بخطوة، تفضل بكتابة أرقام المسألة أو المصطلح بالتحديد وسأفصله لك فوراً! 🌟
+⚠️ (تم عرض إجابة مبدئية لأن الاتصال بالمساعد الذكي الكامل غير متاح حالياً)`;
+}
+
+function mdToHtml(txt){
+  return txt
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^- (.+)$/gm,'• $1')
+    .replace(/\n/g,'<br>');
+}
+
+function addMsg(txt, who){
+  const msgs = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.className = `msg msg-${who==='bot'?'bot':'me'}`;
+  if(who==='bot') d.innerHTML = `<div class="bot-lbl">🤖 Learnify AI</div>${mdToHtml(txt)}`;
+  else d.textContent = txt;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function quickAsk(q){
+  const inp = document.getElementById('chat-in');
+  if(inp){ inp.value = q; sendMsg(); }
+}
+
+function chatKey(e){
+  if(e.key === 'Enter' && !e.shiftKey){
+    e.preventDefault();
+    sendMsg();
+  }
+}
+
+// ====================================================
+// NOTES & VOICE RECORDINGS
+// ====================================================
+function renderNotes(){
+  const is = APP.lang==='en';
+  return `
+  <div class="notes-g">
+    <div>
+      <div class="sec-t">✍️ ${is?'Write Quick Study Note':'اكتب ملاحظة دراسية'}</div>
+      <textarea class="note-ta" id="note-in" placeholder="${is?'Write your key summaries here...':'اكتب ملخصاتك وأهم القوانين هنا لتسترجعها دائماً...'}"></textarea>
+      <button class="btn btn-p full" style="margin-top:0.6rem;" onclick="saveNote(${is?1:0})">💾 ${is?'Save Note':'حفظ الملاحظة'}</button>
+      <div class="sep"></div>
+      <div class="sec-t">📌 ${is?'Saved Notes':'ملاحظاتي المحفوظة'}</div>
+      <div id="notes-list">${renderNotesList(is)}</div>
+    </div>
+    <div>
+      <div class="sec-t">🎙️ ${is?'Voice Notes Recorder':'تسجيل الملاحظات الصوتية'}</div>
+      <p class="sm c-muted" style="margin-bottom:0.85rem;">سجّل بصوتك تلخيصات الدروس واحفظها واستمع إليها لاحقاً!</p>
+      <button class="rec-btn" id="rec-btn" onclick="toggleRec(${is?1:0})">🎙️ <span id="rec-lbl">بدء التسجيل الصوتي</span></button>
+      <div id="rec-status" style="text-align:center;font-size:0.82rem;color:var(--a3);margin-top:6px;min-height:18px;"></div>
+      <div class="sep"></div>
+      <div class="sec-t">🎵 ${is?'Voice Recordings':'التسجيلات الصوتية المحفوظة'}</div>
+      <div id="voice-list">${renderVoiceList(is)}</div>
+    </div>
+  </div>`;
+}
+
+function renderNotesList(is){
+  if(!APP.notes.length) return `<p class="sm c-muted">${is?'No saved notes yet':'لا توجد ملاحظات محفوظة بعد'}</p>`;
+  return APP.notes.map((n,i)=>`
+    <div class="saved-note">
+      <div style="flex:1;">
+        <div class="sn-time">${n.time}</div>
+        <div class="sn-txt">${n.text}</div>
+      </div>
+      <button class="sn-del" onclick="delNote(${i},${is?1:0})">✕</button>
+    </div>`).join('');
+}
+
+function renderVoiceList(is){
+  if(!APP.voiceNotes.length) return `<p class="sm c-muted">${is?'No voice notes recorded':'لا توجد تسجيلات بعد'}</p>`;
+  return APP.voiceNotes.map((vn,i)=>`
+    <div class="vn-item">
+      <button class="vn-play-btn" onclick="playVN(${i})">▶</button>
+      <div class="vn-info">
+        <div class="vn-title">تسجيل صوتي ${i+1}</div>
+        <div class="vn-dur">${vn.dur} ثانية • ${vn.time}</div>
+      </div>
+      <button class="vn-del" onclick="delVN(${i},${is?1:0})">✕</button>
+    </div>`).join('');
+}
+
+function saveNote(isEnInt){
+  const v = document.getElementById('note-in')?.value.trim();
+  if(!v) return;
+  APP.notes.unshift({text:v, time:new Date().toLocaleString('ar-EG')});
+  saveState();
+  document.getElementById('note-in').value = '';
+  document.getElementById('notes-list').innerHTML = renderNotesList(isEnInt===1);
+  toast('📌 تم حفظ الملاحظة بنجاح!');
+}
+
+function delNote(i, isEnInt){
+  APP.notes.splice(i,1);
+  saveState();
+  document.getElementById('notes-list').innerHTML = renderNotesList(isEnInt===1);
+}
+
+let recMed = null, recChunks = [], recTimer = null, recSecs = 0;
+async function toggleRec(isEnInt){
+  const btn = document.getElementById('rec-btn');
+  const lbl = document.getElementById('rec-lbl');
+  const status = document.getElementById('rec-status');
+  if(!recMed){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      recMed = new MediaRecorder(stream);
+      recChunks = [];
+      recMed.ondataavailable = e => recChunks.push(e.data);
+      recMed.onstop = () => {
+        const blob = new Blob(recChunks, {type:'audio/webm'});
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          APP.voiceNotes.unshift({
+            dataUrl: reader.result,
+            dur: recSecs,
+            time: new Date().toLocaleString('ar-EG')
+          });
+          saveState();
+          document.getElementById('voice-list').innerHTML = renderVoiceList(isEnInt===1);
+          toast('🎙️ تم حفظ التسجيل الصوتي!');
+        };
+        reader.readAsDataURL(blob);
+      };
+      recMed.start();
+      recSecs = 0;
+      recTimer = setInterval(()=>{
+        recSecs++;
+        if(status) status.textContent = `⏺ جاري التسجيل: ${recSecs} ثانية`;
+      }, 1000);
+      btn?.classList.add('recording');
+      if(lbl) lbl.textContent = 'إيقاف وحفظ التسجيل';
+    }catch{
+      toast('⚠️ تعذر الوصول إلى الميكروفون');
+    }
+  } else {
+    recMed.stop();
+    recMed.stream.getTracks().forEach(t=>t.stop());
+    recMed = null;
+    clearInterval(recTimer);
+    btn?.classList.remove('recording');
+    if(lbl) lbl.textContent = 'بدء التسجيل الصوتي';
+    if(status) status.textContent = '';
+  }
+}
+
+function playVN(i){
+  if(APP.voiceNotes[i] && APP.voiceNotes[i].dataUrl){
+    new Audio(APP.voiceNotes[i].dataUrl).play();
+  }
+}
+
+function delVN(i, isEnInt){
+  APP.voiceNotes.splice(i,1);
+  saveState();
+  document.getElementById('voice-list').innerHTML = renderVoiceList(isEnInt===1);
+}
+
+// ====================================================
+// CALENDAR & STUDY PLANNER
+// ====================================================
+function renderCalendar(){
+  return `
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="sec-t">📅 جدول دروسي ومواعيدي</div>
+      <div id="cal-header" class="fr" style="justify-content:space-between;margin-bottom:0.75rem;">
+        <button class="btn btn-s btn-sm" onclick="calNav(-1)">→ الشهر السابق</button>
+        <span class="fw7 sm" id="cal-month-lbl"></span>
+        <button class="btn btn-s btn-sm" onclick="calNav(1)">الشهر التالي ←</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div>
+      <div class="sec-t" id="sel-date-title">📌 جدولة حصة أو درس</div>
+      <div class="sch-form" id="sch-add-form">
+        <div class="field"><label>التاريخ</label><input type="date" id="sch-date"></div>
+        <div class="field"><label>الوقت</label><input type="time" id="sch-time"></div>
+        <div class="field"><label>المادة</label>
+          <select id="sch-subj">
+            ${getAllSubjects().map(s=>`<option value="${s.id}">${s.icon} ${s.ar}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>عنوان المهمة أو الدرس</label><input type="text" id="sch-title" placeholder="مثال: مراجعة الباب الأول أحياء"></div>
+        <div class="fr" style="gap:0.5rem;margin-top:0.6rem;">
+          <label style="font-size:0.8rem;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="sch-protect" style="accent-color:var(--a);" checked> 🛡️ تفعيل الحماية من خصم النقاط في حالة التأخير
+          </label>
+        </div>
+        <button class="btn btn-p full" style="margin-top:0.75rem;" onclick="addScheduleLesson()">➕ إضافة للجدول</button>
+      </div>
+      <div class="sec-t mt2">📋 المهام القادمة</div>
+      <div id="sch-upcoming"></div>
+    </div>
+  </div>`;
+}
+
+function initCalendar(){
+  if(!APP.calViewDate) APP.calViewDate = new Date();
+  renderCalGrid();
+  renderUpcoming();
+  const di = document.getElementById('sch-date');
+  if(di) di.value = new Date().toISOString().split('T')[0];
+}
+
+function calNav(dir){
+  const d = new Date(APP.calViewDate);
+  d.setMonth(d.getMonth() + dir);
+  APP.calViewDate = d;
+  renderCalGrid();
+}
+
+function renderCalGrid(){
+  const d = APP.calViewDate || new Date();
+  const yr = d.getFullYear(), mo = d.getMonth();
+  const todayStr = dateKey(new Date());
+
+  const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const DAYS_AR = ['أحد','إثن','ثلا','أرب','خمس','جمع','سبت'];
+
+  const lbl = document.getElementById('cal-month-lbl');
+  if(lbl) lbl.textContent = MONTHS_AR[mo] + ' ' + yr;
+
+  const grid = document.getElementById('cal-grid');
+  if(!grid) return;
+
+  let html = DAYS_AR.map(day=>`<div class="cal-day-hdr">${day}</div>`).join('');
+  const firstDay = new Date(yr, mo, 1).getDay();
+  const daysInMonth = new Date(yr, mo+1, 0).getDate();
+  const daysInPrev = new Date(yr, mo, 0).getDate();
+
+  for(let i = firstDay - 1; i >= 0; i--){
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${daysInPrev - i}</div></div>`;
+  }
+
+  for(let day = 1; day <= daysInMonth; day++){
+    const date = new Date(yr, mo, day);
+    const key = dateKey(date);
+    const lessons = APP.schedule[key] || [];
+    const isToday = key === todayStr;
+    const hasLesson = lessons.length > 0;
+    
+    let cls = 'cal-day' + (isToday?' today':'') + (hasLesson?' has-lesson':'');
+    const dots = lessons.slice(0,2).map(l => {
+      let dotCls = 'cal-lesson-dot';
+      if(l.done) dotCls += ' done';
+      else if(l.protected) dotCls += ' protected';
+      return `<span class="${dotCls}">${l.time||''} ${l.title||''}</span>`;
+    }).join('');
+
+    html += `<div class="${cls}" onclick="calDayClick('${key}','${day}')">
+      <div class="cal-day-num">${day}</div>
+      ${dots}
+    </div>`;
+  }
+
+  const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  for(let i = 1; i <= totalCells - firstDay - daysInMonth; i++){
+    html += `<div class="cal-day other-month"><div class="cal-day-num">${i}</div></div>`;
+  }
+
+  grid.innerHTML = html;
+}
+
+function calDayClick(key, dayNum){
+  const di = document.getElementById('sch-date');
+  if(di) di.value = key;
+  const titleEl = document.getElementById('sel-date-title');
+  if(titleEl) titleEl.textContent = '📌 إضافة موعد ليوم ' + dayNum;
+  renderUpcoming(key);
+}
+
+function dateKey(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function addScheduleLesson(){
+  const date = document.getElementById('sch-date')?.value;
+  const time = document.getElementById('sch-time')?.value;
+  const subjId = document.getElementById('sch-subj')?.value;
+  const title = document.getElementById('sch-title')?.value?.trim();
+  const protect = document.getElementById('sch-protect')?.checked;
+
+  if(!date){ toast('⚠️ اختر التاريخ'); return; }
+  if(!title){ toast('⚠️ اكتب عنوان الحصة أو المهمة'); return; }
+
+  const subj = getAllSubjects().find(s=>s.id===subjId);
+  const lesson = {
+    id: Date.now(),
+    date, time: time||'',
+    subjId, subjName: subj?subj.ar:'',
+    subjIcon: subj?subj.icon:'📚',
+    title, done: false,
+    protected: protect
+  };
+
+  if(!APP.schedule[date]) APP.schedule[date] = [];
+  APP.schedule[date].push(lesson);
+  saveState();
+
+  document.getElementById('sch-title').value = '';
+  renderCalGrid();
+  renderUpcoming(date);
+  toast(`📅 تمت إضافة: ${title}`);
+}
+
+function markLessonDone(date, lessonId){
+  const lessons = APP.schedule[date];
+  if(!lessons) return;
+  const lesson = lessons.find(l=>l.id===lessonId);
+  if(!lesson || lesson.done) return;
+  lesson.done = true;
+  addPts(3, 'bonus');
+  saveState();
+  renderCalGrid();
+  renderUpcoming(date);
+  toast('✅ أحسنت إنجاز الحصة! +3 نقاط ⭐');
+}
+
+function deleteScheduleLesson(date, lessonId){
+  const lessons = APP.schedule[date];
+  if(!lessons) return;
+  APP.schedule[date] = lessons.filter(l=>l.id!==lessonId);
+  saveState();
+  renderCalGrid();
+  renderUpcoming(date);
+  toast('🗑️ تم الحذف');
+}
+
+function renderUpcoming(filterDate){
+  const el = document.getElementById('sch-upcoming');
+  if(!el) return;
+  let allLessons = [];
+  
+  if(filterDate){
+    (APP.schedule[filterDate]||[]).forEach(l=>allLessons.push({...l, date:filterDate}));
+  } else {
+    Object.entries(APP.schedule).forEach(([date, lessons])=>{
+      lessons.forEach(l=>allLessons.push({...l, date}));
+    });
+    allLessons.sort((a,b)=>a.date.localeCompare(b.date));
+    allLessons = allLessons.slice(0,6);
+  }
+
+  if(!allLessons.length){
+    el.innerHTML = `<p class="sm c-muted">لا توجد دروس أو مهام مجدولة${filterDate?' في هذا اليوم':' حالياً'}</p>`;
+    return;
+  }
+
+  el.innerHTML = allLessons.map(l=>{
+    return `
+    <div class="sch-item">
+      <span style="font-size:1.2rem;">${l.subjIcon}</span>
+      <div style="flex:1;">
+        <div class="fw7 sm">${l.title}</div>
+        <div class="sm c-muted">${l.date} ${l.time?'• '+l.time:''} • ${l.subjName}</div>
+        ${l.protected&&!l.done?'<div class="sm" style="color:var(--a);">🛡️ حماية النقاط مفعلة</div>':''}
+      </div>
+      <span class="badge ${l.done?'bg':'ba'}">${l.done?'✅ مكتمل':'⏰ قادم'}</span>
+      ${!l.done?`<button class="sch-done-btn" onclick="markLessonDone('${l.date}',${l.id})" title="تم الإنجاز">✅</button>`:''}
+      <button class="sch-del" onclick="deleteScheduleLesson('${l.date}',${l.id})" title="حذف">🗑️</button>
+    </div>`;
+  }).join('');
+}
+
+// ====================================================
+// ACHIEVEMENTS & DAILY BONUS
+// ====================================================
+function renderAchievements(){
+  const is = APP.lang==='en';
+  const achs = [
+    {ic:'🌟',ar:'البداية القوية',en:'First Step',ar2:'قراءة أول درس بالكامل',un:Object.keys(APP.readDone).length>0},
+    {ic:'🔥',ar:'شغف التعلم',en:'On Fire',ar2:'جمع أكثر من 50 نقطة',un:APP.pts>=50},
+    {ic:'🏆',ar:'بطل الكويز',en:'Quiz Master',ar2:'تحقيق 10/10 في أي كويز',un:Object.values(APP.bestScores).some(s=>s>=10)},
+    {ic:'📚',ar:'قارئ نهم',en:'Bookworm',ar2:'قراءة 3 دروس تفاعلية',un:Object.keys(APP.readDone).length>=3},
+    {ic:'⚡',ar:'السهم السريع',en:'Lightning',ar2:'تخطي حاجز 100 نقطة',un:APP.pts>=100},
+    {ic:'💎',ar:'طالب ماسي',en:'Diamond Student',ar2:'الوصول إلى 300 نقطة',un:APP.pts>=300},
+    {ic:'🎯',ar:'خبير الامتحانات',en:'Exam Pro',ar2:'إتمام امتحان شامل بنجاح',un:Object.keys(APP.bestExam).length>0},
+    {ic:'👑',ar:'ملك المنصة',en:'Platform King',ar2:'جمع 500 نقطة وأكثر',un:APP.pts>=500},
+  ];
+  return `
+  <div class="sec-t">🏆 ${is?'Achievements & Badges':'أوسمة وإنجازات التفوق'}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.75rem;margin-bottom:1.5rem;">
+    ${achs.map(a=>`
+      <div style="background:var(--s1);border:1px solid ${a.un?'rgba(245,158,11,0.5)':'var(--border)'};border-radius:13px;padding:0.9rem;text-align:center;opacity:${a.un?1:0.4};transition:all 0.2s;">
+        <div style="font-size:2.2rem;margin-bottom:0.4rem;">${a.un?a.ic:'🔒'}</div>
+        <div class="sm fw7">${is?a.en:a.ar}</div>
+        <div class="sm c-muted" style="margin-top:2px;font-size:0.7rem;">${a.ar2}</div>
+      </div>`).join('')}
+  </div>
+  <div class="sec-t">🎁 ${is?'Daily Check-in Bonus':'المكافأة اليومية'}</div>
+  <div class="card" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(124,58,237,0.05));border-color:rgba(245,158,11,0.3);">
+    <div class="fr"><span style="font-size:2rem;">🎁</span><div style="flex:1;"><div class="fw7 sm">مكافأة تسجيل الحضور اليومي!</div><div class="sm c-muted">احرص على الدخول يومياً لتجميع النقاط والارتقاء في الترتيب العام.</div></div>
+    <button class="btn btn-p btn-sm" onclick="addPts(10,'bonus');toast('🎁 مبارك! حصلت على +10 نقاط مكافأة يومية!')">+10 نقاط</button></div>
+  </div>`;
+}
+
+// ====================================================
+// QR CODE SHARING
+// ====================================================
+function renderQR(){
+  const url = window.location.href;
+  setTimeout(()=>{
+    const box = document.getElementById('qr-code-box');
+    if(box && !box.innerHTML){
+      new QRCode(box, {text:url, width:180, height:180, colorDark:'#7C3AED', colorLight:'#ffffff'});
+    }
+  }, 100);
+  return `
+  <div class="sec-t">📱 كود المشاركة (QR Code)</div>
+  <div style="text-align:center;padding:2rem 1rem;">
+    <p class="sm c-muted" style="margin-bottom:1rem;">امسح الكود لفتح منصة Learnify على هاتفك أو مشاركتها مع زملائك!</p>
+    <div style="background:white;padding:1rem;border-radius:14px;display:inline-block;margin:0.5rem auto;" id="qr-code-box"></div>
+    <p class="sm c-muted" style="margin-top:0.75rem;">منصة أولى ثانوي الذكية الشاملة</p>
+  </div>`;
+}
+
+// ====================================================
+// TEACHER & PARENT DASHBOARDS
+// ====================================================
+function renderTDash(){
+  return `
+  <div class="g4" style="margin-bottom:1.25rem;">
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(16,185,129,0.15);">👥</div><div><div class="sv">${STUDENTS.length}</div><div class="sl">إجمالي الطلاب</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(124,58,237,0.15);">📊</div><div><div class="sv">78%</div><div class="sl">متوسط نسبة الإنجاز</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(245,158,11,0.15);">📝</div><div><div class="sv">${APP.teacherExams.length}</div><div class="sl">امتحانات نشطة</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(239,68,68,0.15);">💬</div><div><div class="sv">${APP.messages.length}</div><div class="sl">رسائل متبادلة</div></div></div></div>
+  </div>
+  <div class="sec-t">👥 متابعة الطلاب وسجل النقاط</div>
+  ${STUDENTS.map(s=>`
+    <div class="stu-row">
+      <div class="sav">${s.name.charAt(0)}</div>
+      <div style="flex:1;"><div class="sn2">${s.name}</div><div class="pb" style="width:130px;"><div class="pf" style="width:${s.prog}%;"></div></div></div>
+      <span class="sm c-muted">${s.last}</span>
+      <span class="sp">${s.pts} ⭐</span>
+      <button class="btn btn-g btn-sm" onclick="openAddPts(${s.id},'${s.name}')">+ مكافأة نقاط</button>
+    </div>`).join('')}`;
+}
+
+function renderTStudents(){
+  return `
+  <div class="sec-t">👥 دليل الطلاب المقيدين</div>
+  ${STUDENTS.map(s=>`
+    <div class="stu-row">
+      <div class="sav">${s.name.charAt(0)}</div>
+      <div style="flex:1;"><div class="sn2">${s.name}</div><div class="sm c-muted">آخر تواجد: ${s.last} • نسبة التقدم: ${s.prog}%</div></div>
+      <span class="sp">${s.pts} ⭐</span>
+      <button class="btn btn-g btn-sm" onclick="openAddPts(${s.id},'${s.name}')">+ إضافة نقاط</button>
+    </div>`).join('')}`;
+}
+
+function openAddPts(id, name){
+  APP.selectedStu = id;
+  document.getElementById('apm-name').textContent = 'الطالب: ' + name;
+  openModal('add-pts-modal');
+}
+
+function confirmPts(){
+  const p = parseInt(document.getElementById('apm-val').value) || 10;
+  const r = document.getElementById('apm-reason').value;
+  closeModal('add-pts-modal');
+  const s = STUDENTS.find(x=>x.id===APP.selectedStu);
+  if(s){ s.pts += p; saveState(); }
+  toast(`✅ تمت إضافة ${p} نقطة للطالب بنجاح! (${r})`);
+}
+
+function renderPDash(){
+  const child = {name: APP.name || 'أحمد محمد', pts: APP.pts || 160, prog: 65, streak: 3};
+  return `
+  <div class="sec-t">👨‍👩‍👦 متابعة مستوى الطالب: ${child.name}</div>
+  <div class="g4" style="margin-bottom:1.25rem;">
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(245,158,11,0.15);">⭐</div><div><div class="sv">${child.pts}</div><div class="sl">مجموع النقاط</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(124,58,237,0.15);">📈</div><div><div class="sv">${child.prog}%</div><div class="sl">التقدم الدراسي العام</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(16,185,129,0.15);">🔥</div><div><div class="sv">${child.streak}</div><div class="sl">أيام المذاكرة المتتالية</div></div></div></div>
+    <div class="card"><div class="stat-c"><div class="si" style="background:rgba(239,68,68,0.15);">📚</div><div><div class="sv">${Object.keys(APP.readDone).length}</div><div class="sl">دروس مكتملة</div></div></div></div>
+  </div>
+  <div class="sec-t">📊 تقرير تفاعل المواد الدراسية</div>
+  ${SUBJECTS.slice(0,5).map(s=>`
+    <div class="card" style="margin-bottom:0.5rem;">
+      <div class="fr"><span>${s.icon}</span><span class="fw7 sm" style="flex:1;margin-right:8px;">${s.ar}</span><span class="sm c-muted">مكتمل بنسبة 80%</span></div>
+      <div class="pb" style="margin-top:5px;"><div class="pf" style="width:80%;"></div></div>
+    </div>`).join('')}`;
+}
+
+function renderPProg(){
+  return `
+  <div class="sec-t">📈 التقرير التفصيلي والنشاطات الأخيرة</div>
+  <div class="card">
+    <div class="fw7 sm" style="margin-bottom:0.85rem;">سجل الإنجازات اليومية:</div>
+    ${[
+      'إتمام قراءة درس حضارة بلاد العراق القديم ✅',
+      'الاستماع لشرح الأوديو التفاعلي لمادة الأحياء 🔊',
+      'إحراز الدرجة الكاملة في كويز المصفوفات (10/10) 🏆',
+      'المشاركة في الامتحان الشامل وحصد +25 نقطة ⭐'
+    ].map(a=>`<div class="fr" style="padding:0.6rem 0;border-bottom:1px solid var(--border);"><span class="sm">${a}</span></div>`).join('')}
+  </div>`;
+}
+
+// ====================================================
+// POINTS & MODALS
+// ====================================================
+function addPts(n, type){
+  APP.pts += n;
+  APP.ptsBreak[type] = (APP.ptsBreak[type] || 0) + n;
+  saveState();
+  updatePtsUI();
+}
+
+function updatePtsUI(){
+  const top = document.getElementById('pts-top');
+  if(top) top.textContent = APP.pts;
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add('on');
+  if(id==='pts-modal'){
+    document.getElementById('pts-big').textContent = APP.pts;
+    document.getElementById('pts-bd').innerHTML = Object.entries(APP.ptsBreak).map(([k,v])=>`
+      <div class="fr" style="padding:6px 0;border-bottom:1px solid var(--border);">
+        <span class="sm">${{read:'📖 قراءة الدروس',audio:'🔊 استماع الأوديو',slides:'📊 ملخص الشرائح',quiz:'✍️ الكويزات',bonus:'🎁 مكافآت وتحديات',exam:'📝 الامتحانات'}[k]||k}</span>
+        <span class="badge ba">${v} ⭐</span>
+      </div>`).join('');
+  }
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('on');
+}
+
+// ====================================================
+// LANGUAGE TOGGLE
+// ====================================================
+function toggleLang(){
+  APP.lang = APP.lang==='ar' ? 'en' : 'ar';
+  document.getElementById('lang-btn').textContent = APP.lang==='ar' ? 'EN' : 'عر';
+  document.documentElement.lang = APP.lang;
+  document.documentElement.dir = APP.lang==='en' ? 'ltr' : 'rtl';
+  const cur = document.getElementById('page-t').textContent;
+  const t = Object.entries(PAGE_TITLES).find(([,v])=>v===cur)?.[0] || 'dashboard';
+  renderTab(t);
+}
+
+// ====================================================
+// TOAST NOTIFICATIONS
+// ====================================================
+let _t;
+function toast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(_t);
+  _t = setTimeout(()=>t.classList.remove('on'), 3200);
+}
+</script>
+</body>
+</html>
